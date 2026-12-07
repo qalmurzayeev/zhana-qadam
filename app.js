@@ -840,526 +840,1029 @@
 
 
 
-  let activeSpecialist = 'logoped';
-  function renderSpecialists() {
-    $('#specialistGrid').innerHTML = specialists.map(s => `
-      <button class="specialist-card ${s.id === activeSpecialist ? 'active' : ''}" data-spec="${s.id}">
-        <div class="sp-icon">${s.icon}</div>
-        <h4>${s.name}</h4>
-        <p>${s.role}</p>
-      </button>
-    `).join('');
-    $$('.specialist-card[data-spec]').forEach(btn => btn.addEventListener('click', () => {
-      activeSpecialist = btn.dataset.spec;
-      renderSpecialists();
-    }));
-
-    const s = specialists.find(x => x.id === activeSpecialist);
-    $('#specialistDetail').innerHTML = `
-      <h3>${s.icon} ${s.name}</h3>
-      <p class="sp-role">${s.role}</p>
-      <p class="sp-desc">${s.desc}</p>
-      <div class="sp-block">
-        <h4>Ата-анаға кеңестері</h4>
-        <ul>${s.advice.map(a=>`<li>${a}</li>`).join('')}</ul>
-      </div>
-      <div class="sp-questions">
-        <h4>Жиі қойылатын сұрақтар</h4>
-        <ul>${s.questions.map(q=>`<li>${q}</li>`).join('')}</ul>
-      </div>
-    `;
-  }
-  // ---------- Section 8: Library ----------
-  const materials = [
-    { id:'m1', type:'cards', typeLabel:'Карточкалар', icon:'🎨', title:'Түстер карточкалары', desc:'Негізгі 6 түсті тануға арналған басып шығарылатын карточкалар.',
-      build: () => `
-        <h4>Түстер карточкалары</h4>
-        <p class="p-sub">Карточканы қиып, балаға көрсетіңіз. «Бұл қай түс?» деп сұраңыз.</p>
-        <div class="p-cards">
-          ${[['Қызыл','#E86A6A','🍎'],['Көк','#6AAFE8','💧'],['Сары','#F2D16B','☀️'],['Жасыл','#7BC9A6','🌿'],['Қызғылт сары','#F2B07A','🍊'],['Күлгін','#B59AE6','🍇']].map(([name,col,em])=>`
-            <div class="p-card" style="border-color:${col}55;background:${col}12">
-              <div class="p-emoji">${em}</div>
-              <div class="p-label" style="color:${col}">${name}</div>
-              <div class="p-note">Затты тауып көр</div>
-            </div>`).join('')}
-        </div>`
-    },
-    { id:'m2', type:'plan', typeLabel:'Күн тәртібі', icon:'📅', title:'Баланың күн тәртібі үлгісі', desc:'Күнді болжамды әрі тыныш ұйымдастыруға арналған үлгі кесте.',
-      build: () => `
-        <h4>Баланың күн тәртібі (үлгі)</h4>
-        <p class="p-sub">Уақытты балаңыздың қажеттілігіне қарай бейімдеңіз.</p>
-        <table>
-          <tr><th>Уақыт</th><th>Іс-әрекет</th><th>Ескерту</th></tr>
-          <tr><td>07:30</td><td>Ояну, жуыну</td><td>Баяу, асықтырмай</td></tr>
-          <tr><td>08:00</td><td>Таңғы ас</td><td>Өзіне өзі көмектесуге мүмкіндік</td></tr>
-          <tr><td>09:00</td><td>Дамыту ойыны/жаттығу</td><td>10–15 минут, үзіліспен</td></tr>
-          <tr><td>10:00</td><td>Еркін ойын/демалыс</td><td>Баланың таңдауына ерік</td></tr>
-          <tr><td>12:00</td><td>Түскі ас</td><td>Тыныш орта</td></tr>
-          <tr><td>13:00</td><td>Тынығу/күндізгі ұйқы</td><td>Шу аз</td></tr>
-          <tr><td>15:00</td><td>Серуен/қозғалыс</td><td>Ауа райына сай</td></tr>
-          <tr><td>16:00</td><td>Шығармашылық/қарым-қатынас</td><td>Сурет, музыка, әңгіме</td></tr>
-          <tr><td>18:00</td><td>Кешкі ас</td><td>Отбасымен бірге</td></tr>
-          <tr><td>20:00</td><td>Жуыну, тыныш ойын</td><td>Экранды азайту</td></tr>
-          <tr><td>21:00</td><td>Ұйқы</td><td>Тұрақты уақыт</td></tr>
-        </table>`
-    },
-    { id:'m3', type:'guide', typeLabel:'Нұсқаулық', icon:'🧼', title:'Қол жуу қадамдары', desc:'Жуыну бөлмесіне іліп қоюға арналған суретті қадамдық нұсқаулық.',
-      build: () => `
-        <h4>Қол жуу қадамдары</h4>
-        <p class="p-sub">Нұсқаулықты жуынатын жерге іліп қойыңыз.</p>
-        <div class="p-steps">
-          ${[['1','👕','Жеңді түр'],['2','🚰','Суды аш'],['3','💧','Қолды сулa'],['4','🧼','Сабын жақ'],['5','🤲','Ысқыла'],['6','🚿','Шай'],['7','🧻','Сүрт']].map(([n,ic,tx])=>`
-            <div class="p-step"><div class="p-step-num">${n}</div><div class="p-step-icon">${ic}</div><p>${tx}</p></div>`).join('')}
-        </div>`
-    },
-    { id:'m4', type:'cards', typeLabel:'Карточкалар', icon:'😊', title:'Эмоция карточкалары', desc:'Баламен эмоцияны атауға және көрсетуге арналған карточкалар.',
-      build: () => `
-        <h4>Эмоция карточкалары</h4>
-        <p class="p-sub">Карточканы көрсетіп: «Бұл қандай эмоция?» деп сұраңыз.</p>
-        <div class="p-cards">
-          ${[['😊','Қуаныш','Күліп тұрмын'],['😢','Реніш','Көңілім жоқ'],['😠','Ашулану','Ашуланып тұрмын'],['😨','Қорқыныш','Қорқып тұрмын'],['😟','Мазасыздық','Алаңдаймын'],['😴','Шаршау','Демалғым келеді']].map(([em,name,note])=>`
-            <div class="p-card"><div class="p-emoji">${em}</div><div class="p-label">${name}</div><div class="p-note">${note}</div></div>`).join('')}
-        </div>`
-    },
-    { id:'m5', type:'guide', typeLabel:'Нұсқаулық', icon:'✋', title:'Ұсақ моторика тапсырмалары', desc:'Үйде оңай орындауға болатын 8 жаттығудың тізімі.',
-      build: () => `
-        <h4>Ұсақ моторика тапсырмалары</h4>
-        <p class="p-sub">Әр жаттығуды 3–5 минут орындаңыз.</p>
-        <ul class="p-check">
-          <li>Моншақ немесе макарон тізу</li>
-          <li>Қағазды ұсақтап жырту</li>
-          <li>Ермексаздан шар жасау</li>
-          <li>Қыстырғышты картонға қыстыру</li>
-          <li>Түймелерді сұрыптау (үлкен/кіші)</li>
-          <li>Саусақ бояуымен сурет салу</li>
-          <li>Бұршақ/тары жинау (қадағалаумен)</li>
-          <li>Қарапайым пазл құрастыру</li>
-        </ul>`
-    },
-    { id:'m6', type:'checklist', typeLabel:'Чек-парақ', icon:'✅', title:'Ата-анаға күнделікті чек-парақ', desc:'Баламен күнделікті пайдалы әрекеттерді белгілеуге арналған парақ.',
-      build: () => `
-        <h4>Ата-анаға күнделікті чек-парақ</h4>
-        <p class="p-sub">Күні: _____._____.__________</p>
-        <ul class="p-check">
-          <li>Баламмен 10 минут жеке уақыт өткіздім</li>
-          <li>Баламды бүгін мақтадым</li>
-          <li>Кемінде 1 дамыту жаттығуын жасадық</li>
-          <li>Күн тәртібін ұстандық</li>
-          <li>Баламның эмоциясын тыңдадым</li>
-          <li>Өзіме де қысқа демалыс жасадым</li>
-          <li>Бүгінгі кішкентай жетістікті байқадым</li>
-        </ul>
-        <p class="p-sub" style="margin-top:16px;">Бүгінгі жетістік: ________________________________________</p>`
-    },
-    { id:'m7', type:'guide', typeLabel:'Нұсқаулық', icon:'🌬️', title:'Артикуляциялық жаттығулар жоспары', desc:'Апта бойына орындауға арналған қысқа жоспар.',
-      build: () => `
-        <h4>Артикуляциялық жаттығулар жоспары</h4>
-        <p class="p-sub">Күн сайын 5–7 минут. Айна алдында орындаңыз.</p>
-        <table>
-          <tr><th>Күн</th><th>Жаттығу</th><th>Қайталау</th></tr>
-          <tr><td>Дүйсенбі</td><td>Күлімсіреу + Пілдің тұмсығы</td><td>5 реттен</td></tr>
-          <tr><td>Сейсенбі</td><td>Сағат (тіл оңға/солға)</td><td>5 реттен</td></tr>
-          <tr><td>Сәрсенбі</td><td>Ат шауып келеді</td><td>10 секунд x 3</td></tr>
-          <tr><td>Бейсенбі</td><td>Дәмді тосап</td><td>5 рет</td></tr>
-          <tr><td>Жұма</td><td>Балапан (ұртты үрлеу)</td><td>5 рет</td></tr>
-          <tr><td>Сенбі</td><td>Барлығын қайталау</td><td>2–3 реттен</td></tr>
-          <tr><td>Жексенбі</td><td>Демалыс / жеңіл қайталау</td><td>еркін</td></tr>
-        </table>`
-    },
-    { id:'m8', type:'cards', typeLabel:'Карточкалар', icon:'🧸', title:'Күнделікті әрекеттер карточкалары', desc:'Күнделікті дағдыларды визуалды ретпен үйретуге арналған карточкалар.',
-      build: () => `
-        <h4>Күнделікті әрекеттер карточкалары</h4>
-        <p class="p-sub">Карточкаларды ретімен қойып, әрекетті бірге орындаңыз.</p>
-        <div class="p-cards">
-          ${[['🌅','Ояну','Беті-қолын жуу'],['🥣','Таңғы ас','Қасықты қолдану'],['🪥','Тіс тазалау','Таңертең/кешке'],['🧸','Ойын','Ойыншықты жинау'],['🍲','Түскі ас','Үстел мәдениеті'],['🌙','Ұйқы','Тыныш дайындық']].map(([em,name,note])=>`
-            <div class="p-card"><div class="p-emoji">${em}</div><div class="p-label">${name}</div><div class="p-note">${note}</div></div>`).join('')}
-        </div>`
-    }
-  ];
-
-  let activeLibFilter = 'all';
-  let activeMaterialId = null;
-
-  function renderLibrary() {
-    const list = activeLibFilter === 'all' ? materials : materials.filter(m => m.type === activeLibFilter);
-    $('#libraryGrid').innerHTML = list.map(m => `
-      <article class="lib-card">
-        <div class="lib-icon">${m.icon}</div>
-        <div class="lib-type">${m.typeLabel}</div>
-        <h4>${m.title}</h4>
-        <p>${m.desc}</p>
-        <div class="lib-actions">
-          <button class="lib-btn" data-preview="${m.id}">Қарау</button>
-          <button class="lib-btn primary" data-download="${m.id}">Жүктеу</button>
-        </div>
-      </article>
-    `).join('');
-
-    $$('.lib-btn[data-preview]').forEach(btn => btn.addEventListener('click', () => openPreview(btn.dataset.preview)));
-    $$('.lib-btn[data-download]').forEach(btn => btn.addEventListener('click', () => downloadMaterial(btn.dataset.download)));
-  }
-
-  function openPreview(id) {
-    const m = materials.find(x => x.id === id);
-    if (!m) return;
-    activeMaterialId = id;
-    $('#previewTitle').textContent = m.title;
-    $('#previewPaper').innerHTML = m.build();
-    $('#previewDownloadBtn').disabled = false;
-    $('#previewDownloadBtn').onclick = () => downloadMaterial(id);
-    // scroll preview into view on small screens
-    if (window.innerWidth < 900) $('#materialPreview').scrollIntoView({ behavior: settings.reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  }
-
-  function downloadMaterial(id) {
-    const m = materials.find(x => x.id === id);
-    if (!m) return;
-    const html = `<!DOCTYPE html>
-<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(m.title)} — Жаңа қадам</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-<style>
-body{font-family:'Nunito',sans-serif;margin:0;padding:24px;color:#2F3A3A;background:#fff;}
-.wrap{max-width:900px;margin:0 auto;}
-.brand{font-family:'Baloo 2',sans-serif;color:#4C9E80;font-size:28px;font-weight:800;margin-bottom:4px}
-.sub{color:#7A8787;margin-bottom:24px;font-size:14px}
-h4{font-family:'Baloo 2',sans-serif;font-size:28px;margin:0 0 6px;color:#2F3C3C}
-.p-sub{color:#7A8787;margin:0 0 18px}
-table{width:100%;border-collapse:collapse;font-size:14px} th,td{border:1px solid #E0DAD4;padding:10px 12px;text-align:left;vertical-align:top} th{background:#F7F3EE}
-.p-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.p-card{border:2px dashed #DDD5CC;border-radius:14px;padding:18px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.p-emoji{font-size:36px}.p-label{font-weight:800;font-size:16px;color:#344040}.p-note{font-size:12px;color:#7A8787}
-.p-check{list-style:none;padding:0}.p-check li{padding:10px 0 10px 32px;position:relative;border-bottom:1px dashed #EBE5DF}
-.p-check li::before{content:'☐';position:absolute;left:0;color:#9AA8A2;font-size:18px}
-.p-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.p-step{border:1px solid #EBE5DF;border-radius:12px;padding:14px;text-align:center}
-.p-step-num{display:inline-block;width:26px;height:26px;background:#6BB89A;color:#fff;border-radius:50%;font-size:12px;font-weight:800;line-height:26px;margin-bottom:8px}
-.p-step-icon{font-size:30px;margin-bottom:6px}.p-step p{font-size:13px;color:#5C6A6A;margin:0;font-weight:700}
-.footer{margin-top:28px;padding-top:14px;border-top:1px solid #EAE3DC;font-size:12px;color:#8A8A86;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media print{body{padding:10px}}
-@media (max-width:700px){.p-cards{grid-template-columns:repeat(2,1fr)}.p-steps{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><div class="wrap">
-<div class="brand">ЖАҢА ҚАДАМ</div>
-<div class="sub">«Әр кішкентай қадам – үлкен жетістік!»</div>
-${m.build()}
-<div class="footer"><span>janakadam.kz (офлайн материал)</span><span>Ата-анаға арналған қолдау</span></div>
-</div></body></html>`;
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${m.id}-${translit(m.title)}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  function translit(str) {
-    const map = {'а':'a','ә':'a','б':'b','в':'v','г':'g','ғ':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'i','к':'k','қ':'k','л':'l','м':'m','н':'n','ң':'n','о':'o','ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ұ':'u','ү':'u','ф':'f','х':'h','һ':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ы':'y','і':'i','э':'e','ю':'yu','я':'ya',' ':'-','ь':'','ъ':''};
-    return str.toLowerCase().split('').map(c => map[c] !== undefined ? map[c] : (/[a-z0-9-]/.test(c) ? c : '')).join('').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'material';
-  }
-
-  $$('.filter-chip[data-libfilter]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      $$('.filter-chip[data-libfilter]').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeLibFilter = chip.dataset.libfilter;
-      renderLibrary();
-    });
-  });
-  // ---------- Section 9: Daily tasks + Diary ----------
-  const dailyPlan = [
-    { id:'d1', time:'5 минут', title:'Саусақ гимнастикасы', desc:'«Балапан», «Кулачок-алақан» немесе саусақ санау жаттығуын бірге жасаңыз.' },
-    { id:'d2', time:'5 минут', title:'Түстерді ажырату ойыны', desc:'Үйдегі 2–3 затты алып, түсін атаңыз. Бала қайталап көрсетуі мүмкін.' },
-    { id:'d3', time:'Күн ішінде', title:'Бір тұрмыстық дағдыны қайталау', desc:'Қол жуу, ойыншық жинау немесе өзін-өзі күту қадамының бірін бірге орындаңыз.' }
-  ];
-
-  function getDailyState() {
-    const key = 'jk_daily_' + todayISO();
-    return store.get(key, { done: {} });
-  }
-  function setDailyState(state) {
-    const key = 'jk_daily_' + todayISO();
-    store.set(key, state);
-  }
-  function getStarTotalForDate(iso) {
-    const s = store.get('jk_daily_' + iso, null);
-    if (!s || !s.done) return 0;
-    return Object.values(s.done).filter(Boolean).length;
-  }
-
-  function renderDaily() {
-    const state = getDailyState();
-    const d = new Date();
-    const weekdays = ['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'];
-    const months = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
-    $('#todayDateLabel').textContent = `${weekdays[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
-
-    $('#dailyTaskList').innerHTML = dailyPlan.map(t => {
-      const done = !!state.done[t.id];
-      return `
-      <div class="daily-task ${done ? 'completed' : ''}" data-task="${t.id}">
-        <button class="task-check" data-task-toggle="${t.id}" aria-label="${t.title} орындау" aria-pressed="${done}">
-          ${done ? '✓' : ''}
-        </button>
-        <div class="task-body">
-          <div class="task-meta">${t.time}</div>
-          <h4>${t.title}</h4>
-          <p>${t.desc}</p>
-        </div>
-        <div class="task-reward">⭐</div>
-      </div>`;
-    }).join('');
-
-    $$('.task-check[data-task-toggle]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.taskToggle;
-      const st = getDailyState();
-      st.done[id] = !st.done[id];
-      setDailyState(st);
-      renderDaily();
-      renderWeekChart();
-      refreshHomeProgress();
-      if (st.done[id]) speak('Жарайсың! Жұлдызша алдың!');
-    }));
-
-    const count = Object.values(state.done).filter(Boolean).length;
-    $('#todayStars').textContent = String(count);
-    const cel = $('#dailyCelebration');
-    if (count === 0) { cel.className = 'daily-celebration'; cel.textContent = ''; }
-    else if (count < 3) { cel.className = 'daily-celebration show'; cel.textContent = `Жақсы бастама! Бүгін ${count} жұлдызша жинадыңыз. Жалғастырайық!`; }
-    else { cel.className = 'daily-celebration show'; cel.textContent = 'Керемет! Бүгінгі 3 қадам толық орындалды! Сіз бен балаңызға рақмет! 🌟🌟🌟'; }
-  }
-
-  function refreshHomeProgress() {
-    const c = getStarTotalForDate(todayISO());
-    $('#homeProgressValue').textContent = `${c}/3`;
-  }
-
-  function renderWeekChart() {
-    const wrap = $('#weekChart');
-    const days = [];
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const iso = d.toISOString().slice(0,10); // local approximation ok for chart
-      // better local iso
-      const off = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - off*60000);
-      const localIso = local.toISOString().slice(0,10);
-      days.push({ date: local, iso: localIso, val: getStarTotalForDate(localIso) });
-    }
-    // fix: recompute using localIso for today key consistency
-    // actually our todayISO uses local; so we should match.
-    // rebuild with same method
-    const days2 = [];
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const off = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - off*60000);
-      const iso = local.toISOString().slice(0,10);
-      days2.push({ date: d, iso, val: getStarTotalForDate(iso) });
-    }
-    const today = todayISO();
-    wrap.innerHTML = days2.map(day => {
-      const h = (day.val / 3) * 100;
-      const isToday = day.iso === today;
-      return `
-        <div class="week-col ${isToday ? 'today' : ''}">
-          <div class="week-val">${day.val > 0 ? day.val + '⭐' : ''}</div>
-          <div class="week-bars" aria-label="${fmtDate(day.iso)}: ${day.val} жұлдызша">
-            <div class="week-bar ${day.val === 0 ? 'empty' : ''}" style="height:${h}%"></div>
-          </div>
-          <div class="week-day">${dayNameShort(day.date)}</div>
-        </div>`;
-    }).join('');
-
-    const sum = days2.reduce((a,b)=>a+b.val,0);
-    $('#weekSummary').textContent = `Соңғы 7 күнде жиналды: ${sum} жұлдызша. ${sum >= 15 ? 'Керемет тұрақтылық!' : sum >= 7 ? 'Жақсы қарқын, жалғастырыңыз!' : 'Кішкентай қадамнан бастаңыз — бәрі де есептеледі.'}`;
-  }
-
-  // star for actions (gamification, lightweight)
-  function addStarForAction(kind) {
-    // add a "bonus" star record (not part of 3 daily tasks, but a positive feedback)
-    // We keep it simple: show a small visual praise and count toward today's total in storage (separate)
-    const key = 'jk_bonus_' + todayISO();
-    const bonus = store.get(key, { count: 0 });
-    // don't over-count; limit small bonus
-    if (bonus.count < 10) {
-      bonus.count += 1;
-      store.set(key, bonus);
-    }
-  }
-
-  function burstPraise() {
-    // small accessible feedback in hero pill
-    refreshHomeProgress();
-  }
-  // ---------- Diary ----------
-  function getDiary() { return store.get('jk_diary', []); }
-  function setDiary(list) { store.set('jk_diary', list); }
-
-  function renderDiary() {
-    const list = getDiary().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
-    const wrap = $('#diaryList');
-    if (!list.length) {
-      wrap.innerHTML = `<div class="diary-empty">Әзірге жазба жоқ. Алғашқы кішкентай жетістікті жазып көріңіз.</div>`;
-      return;
-    }
-    wrap.innerHTML = list.map(item => `
-      <div class="diary-item">
-        <div class="diary-item-top">
-          <h5>${escapeHtml(item.title)}</h5>
-          <button class="diary-del" data-del-diary="${item.id}" aria-label="Жазбаны өшіру" title="Өшіру">×</button>
-        </div>
-        <div class="diary-meta">
-          <span class="diary-badge date">${fmtDate(item.date)}</span>
-          <span class="diary-badge">${escapeHtml(item.area || '')}</span>
-        </div>
-        ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ''}
-      </div>
-    `).join('');
-
-    $$('.diary-del[data-del-diary]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.delDiary;
-      if (!confirm('Бұл жазбаны өшіру керек пе?')) return;
-      setDiary(getDiary().filter(x => x.id !== id));
-      renderDiary();
-    }));
-  }
-
-  $('#diaryForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const title = $('#diaryTitle').value.trim();
-    if (!title) return;
-    const entry = {
-      id: uid(),
-      date: $('#diaryDate').value || todayISO(),
-      title,
-      area: $('#diaryArea').value,
-      note: $('#diaryNote').value.trim()
-    };
-    const list = getDiary();
-    list.push(entry);
-    setDiary(list);
-    $('#diaryForm').reset();
-    $('#diaryDate').value = todayISO();
-    renderDiary();
-    speak('Жетістік сақталды!');
-    // small inline confirmation
-    const btn = $('#diaryForm button[type="submit"]');
-    const old = btn.textContent;
-    btn.textContent = 'Сақталды ✓';
-    btn.disabled = true;
-    setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1400);
-  });
-
-  $('#clearDiaryBtn').addEventListener('click', () => {
-    if (!getDiary().length) return;
-    if (!confirm('Барлық жетістік жазбасын өшіру керек пе?')) return;
-    setDiary([]);
-    renderDiary();
-  });
-
-  // ---------- Chat / Aiyala ----------
-  const aiylaAnswers = {
-    refuse: {
-      q: 'Балам тапсырманы орындаудан бас тартса не істеймін?',
-      a: 'Бұл жиі кездеседі. Тапсырманы кішірейтіңіз (2–3 минут), таңдау беріңіз («қызыл ма, көк пе?»), және жеңіл сәттен бастаңыз. Орындалған бөлігін бірден мақтаңыз. Мәжбүрлемеңіз — жайлы орта маңызды. 😊'
-    },
-    organize: {
-      q: 'Үйде сабақты қалай ұйымдастырамын?',
-      a: 'Күніне 10–15 минуттан бастаңыз. Бір уақытта бір ғана мақсат қойыңыз. Тыныш орын таңдаңыз, бала сергек кезде жасаңыз. Сабақты сәтті аяқтаңыз — балада «мен істей алдым» сезімі қалсын.'
-    },
-    newskill: {
-      q: 'Бала жаңа дағдыларды қалай меңгереді?',
-      a: 'Қайталау арқылы. Дағдыны ұсақ қадамға бөліңіз, алдымен бірге орындаңыз, кейін көмекті азайтыңыз. Көрнекілік (сурет, карточка) өте пайдалы. Қате — үйрену бөлігі, сабыр сақтаңыз.'
-    },
-    independence: {
-      q: 'Баланың өздігінен әрекет етуін қалай қолдаймын?',
-      a: 'Кішкентай таңдау беріңіз, уақыт беріңіз, асықтырмаңыз. Бала орнына бәрін істеп бермеңіз — күтіп көру де маңызды. Талпынысын мақтаңыз, нәтижесі мінсіз болмаса да.'
-    },
-    communication: {
-      q: 'Баламен қарым-қатынасты қалай жақсартамын?',
-      a: 'Күніне 10–15 минут тек балаға арналған уақыт бөліңіз. Оның қызығушылығына қосылыңыз. Эмоциясын атаңыз: «Сен қуанып тұрсың». Көп сұрақ емес, жылы назар маңызды.'
-    },
-    tired: {
-      q: 'Шаршадым, не істеймін?',
-      a: 'Өзіңізге қамқор болу — маңызды. 10 минут демалыс, тыныс алу, жақын адаммен сөйлесу көмектеседі. Сіз жалғыз емессіз. Кішкентай қадам да — үлкен еңбек. 💛'
-    }
-  };
-
-  function addChatMessage(text, who='aiyla') {
-    const wrap = $('#chatMessages');
-    const div = document.createElement('div');
-    div.className = `msg msg-${who}`;
-    div.innerHTML = `<div class="msg-bubble">${escapeHtml(text)}</div>`;
-    wrap.appendChild(div);
-    wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  function handleAsk(key) {
-    const item = aiylaAnswers[key];
-    if (!item) return;
-    addChatMessage(item.q, 'user');
-    setTimeout(() => {
-      addChatMessage(item.a, 'aiyla');
-      speak(item.a);
-    }, 250);
-  }
-
-  $$('.quick-btn[data-ask]').forEach(btn => btn.addEventListener('click', () => handleAsk(btn.dataset.ask)));
-
-  // Sound toggles
-  $('#soundToggle').addEventListener('click', () => { settings.sound = !settings.sound; saveSettings(); applySettings(); if (settings.sound) speak('Дыбыс қосылды.'); });
-  $('#soundToggle2').addEventListener('change', (e) => { settings.sound = e.target.checked; saveSettings(); applySettings(); if (settings.sound) speak('Дыбыс қосылды.'); });
-  $('#motionToggle').addEventListener('change', (e) => { settings.reduceMotion = e.target.checked; saveSettings(); applySettings(); });
-
-  // ---------- Init ----------
-  function init() {
-    applySettings();
-    renderUnderstand('intellect');
-    renderExercises();
-    renderColors();
-    renderShapes();
-    renderSort();
-    renderSize();
-    renderMatch();
-    renderDiff();
-    renderArtic();
-    renderSkill('wash');
-    renderEmotions();
-    renderSpecialists();
-    renderLibrary();
-    renderDaily();
-    renderDiary();
-    renderWeekChart();
-    refreshHomeProgress();
-
-    // default date
-    $('#diaryDate').value = todayISO();
-
-    // open preview of first material
-    openPreview(materials[0].id);
-
-    // route from hash
-    const route = (location.hash || '#home').replace('#','');
-    const exists = $(`#page-${route}`);
-    showPage(exists ? route : 'home', { updateHash: false, noScroll: true });
-
-    // make nav close on outside click
-    document.addEventListener('click', (e) => {
-      const nav = $('#mainNav');
-      const toggle = $('#menuToggle');
-      if (!nav.contains(e.target) && !toggle.contains(e.target)) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-
-})();
+  let activeSpecialist = null;
+  function renderSpecialists() {
+    const root = $('#specialistAccordion');
+    root.innerHTML = specialists.map(s => {
+      const open = s.id === activeSpecialist;
+      return `
+      <div class="spec-item ${open ? 'open' : ''}" data-spec-item="${s.id}">
+        <button class="spec-head" data-spec="${s.id}" aria-expanded="${open ? 'true' : 'false'}">
+          <span class="spec-left">
+            <span class="spec-icon">${s.icon}</span>
+            <span class="spec-meta">
+              <span class="spec-name">${s.name}</span>
+              <span class="spec-role">${s.role}</span>
+            </span>
+          </span>
+          <span class="spec-chevron" aria-hidden="true">${open ? '?' : '+'}</span>
+        </button>
+        <div class="spec-body" ${open ? '' : 'hidden'}>
+          <div class="spec-body-inner">
+            <p class="sp-desc">${s.desc}</p>
+            <h4 class="spec-advice-title">???-????? ?????:</h4>
+            <ul class="checklist">${s.advice.map(a=>`<li><span class="ck">?</span><span>${a}</span></li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    $$('.spec-head[data-spec]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.spec;
+      activeSpecialist = (activeSpecialist === id) ? null : id;
+      renderSpecialists();
+      if (activeSpecialist) {
+        const el = root.querySelector(`[data-spec-item="${activeSpecialist}"]`);
+        if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }));
+  }
+
+  // ---------- Section 8: Library ----------
+
+  const materials = [
+
+    { id:'m1', type:'cards', typeLabel:'Карточкалар', icon:'🎨', title:'Түстер карточкалары', desc:'Негізгі 6 түсті тануға арналған басып шығарылатын карточкалар.',
+
+      build: () => `
+
+        <h4>Түстер карточкалары</h4>
+
+        <p class="p-sub">Карточканы қиып, балаға көрсетіңіз. «Бұл қай түс?» деп сұраңыз.</p>
+
+        <div class="p-cards">
+
+          ${[['Қызыл','#E86A6A','🍎'],['Көк','#6AAFE8','💧'],['Сары','#F2D16B','☀️'],['Жасыл','#7BC9A6','🌿'],['Қызғылт сары','#F2B07A','🍊'],['Күлгін','#B59AE6','🍇']].map(([name,col,em])=>`
+
+            <div class="p-card" style="border-color:${col}55;background:${col}12">
+
+              <div class="p-emoji">${em}</div>
+
+              <div class="p-label" style="color:${col}">${name}</div>
+
+              <div class="p-note">Затты тауып көр</div>
+
+            </div>`).join('')}
+
+        </div>`
+
+    },
+
+    { id:'m2', type:'plan', typeLabel:'Күн тәртібі', icon:'📅', title:'Баланың күн тәртібі үлгісі', desc:'Күнді болжамды әрі тыныш ұйымдастыруға арналған үлгі кесте.',
+
+      build: () => `
+
+        <h4>Баланың күн тәртібі (үлгі)</h4>
+
+        <p class="p-sub">Уақытты балаңыздың қажеттілігіне қарай бейімдеңіз.</p>
+
+        <table>
+
+          <tr><th>Уақыт</th><th>Іс-әрекет</th><th>Ескерту</th></tr>
+
+          <tr><td>07:30</td><td>Ояну, жуыну</td><td>Баяу, асықтырмай</td></tr>
+
+          <tr><td>08:00</td><td>Таңғы ас</td><td>Өзіне өзі көмектесуге мүмкіндік</td></tr>
+
+          <tr><td>09:00</td><td>Дамыту ойыны/жаттығу</td><td>10–15 минут, үзіліспен</td></tr>
+
+          <tr><td>10:00</td><td>Еркін ойын/демалыс</td><td>Баланың таңдауына ерік</td></tr>
+
+          <tr><td>12:00</td><td>Түскі ас</td><td>Тыныш орта</td></tr>
+
+          <tr><td>13:00</td><td>Тынығу/күндізгі ұйқы</td><td>Шу аз</td></tr>
+
+          <tr><td>15:00</td><td>Серуен/қозғалыс</td><td>Ауа райына сай</td></tr>
+
+          <tr><td>16:00</td><td>Шығармашылық/қарым-қатынас</td><td>Сурет, музыка, әңгіме</td></tr>
+
+          <tr><td>18:00</td><td>Кешкі ас</td><td>Отбасымен бірге</td></tr>
+
+          <tr><td>20:00</td><td>Жуыну, тыныш ойын</td><td>Экранды азайту</td></tr>
+
+          <tr><td>21:00</td><td>Ұйқы</td><td>Тұрақты уақыт</td></tr>
+
+        </table>`
+
+    },
+
+    { id:'m3', type:'guide', typeLabel:'Нұсқаулық', icon:'🧼', title:'Қол жуу қадамдары', desc:'Жуыну бөлмесіне іліп қоюға арналған суретті қадамдық нұсқаулық.',
+
+      build: () => `
+
+        <h4>Қол жуу қадамдары</h4>
+
+        <p class="p-sub">Нұсқаулықты жуынатын жерге іліп қойыңыз.</p>
+
+        <div class="p-steps">
+
+          ${[['1','👕','Жеңді түр'],['2','🚰','Суды аш'],['3','💧','Қолды сулa'],['4','🧼','Сабын жақ'],['5','🤲','Ысқыла'],['6','🚿','Шай'],['7','🧻','Сүрт']].map(([n,ic,tx])=>`
+
+            <div class="p-step"><div class="p-step-num">${n}</div><div class="p-step-icon">${ic}</div><p>${tx}</p></div>`).join('')}
+
+        </div>`
+
+    },
+
+    { id:'m4', type:'cards', typeLabel:'Карточкалар', icon:'😊', title:'Эмоция карточкалары', desc:'Баламен эмоцияны атауға және көрсетуге арналған карточкалар.',
+
+      build: () => `
+
+        <h4>Эмоция карточкалары</h4>
+
+        <p class="p-sub">Карточканы көрсетіп: «Бұл қандай эмоция?» деп сұраңыз.</p>
+
+        <div class="p-cards">
+
+          ${[['😊','Қуаныш','Күліп тұрмын'],['😢','Реніш','Көңілім жоқ'],['😠','Ашулану','Ашуланып тұрмын'],['😨','Қорқыныш','Қорқып тұрмын'],['😟','Мазасыздық','Алаңдаймын'],['😴','Шаршау','Демалғым келеді']].map(([em,name,note])=>`
+
+            <div class="p-card"><div class="p-emoji">${em}</div><div class="p-label">${name}</div><div class="p-note">${note}</div></div>`).join('')}
+
+        </div>`
+
+    },
+
+    { id:'m5', type:'guide', typeLabel:'Нұсқаулық', icon:'✋', title:'Ұсақ моторика тапсырмалары', desc:'Үйде оңай орындауға болатын 8 жаттығудың тізімі.',
+
+      build: () => `
+
+        <h4>Ұсақ моторика тапсырмалары</h4>
+
+        <p class="p-sub">Әр жаттығуды 3–5 минут орындаңыз.</p>
+
+        <ul class="p-check">
+
+          <li>Моншақ немесе макарон тізу</li>
+
+          <li>Қағазды ұсақтап жырту</li>
+
+          <li>Ермексаздан шар жасау</li>
+
+          <li>Қыстырғышты картонға қыстыру</li>
+
+          <li>Түймелерді сұрыптау (үлкен/кіші)</li>
+
+          <li>Саусақ бояуымен сурет салу</li>
+
+          <li>Бұршақ/тары жинау (қадағалаумен)</li>
+
+          <li>Қарапайым пазл құрастыру</li>
+
+        </ul>`
+
+    },
+
+    { id:'m6', type:'checklist', typeLabel:'Чек-парақ', icon:'✅', title:'Ата-анаға күнделікті чек-парақ', desc:'Баламен күнделікті пайдалы әрекеттерді белгілеуге арналған парақ.',
+
+      build: () => `
+
+        <h4>Ата-анаға күнделікті чек-парақ</h4>
+
+        <p class="p-sub">Күні: _____._____.__________</p>
+
+        <ul class="p-check">
+
+          <li>Баламмен 10 минут жеке уақыт өткіздім</li>
+
+          <li>Баламды бүгін мақтадым</li>
+
+          <li>Кемінде 1 дамыту жаттығуын жасадық</li>
+
+          <li>Күн тәртібін ұстандық</li>
+
+          <li>Баламның эмоциясын тыңдадым</li>
+
+          <li>Өзіме де қысқа демалыс жасадым</li>
+
+          <li>Бүгінгі кішкентай жетістікті байқадым</li>
+
+        </ul>
+
+        <p class="p-sub" style="margin-top:16px;">Бүгінгі жетістік: ________________________________________</p>`
+
+    },
+
+    { id:'m7', type:'guide', typeLabel:'Нұсқаулық', icon:'🌬️', title:'Артикуляциялық жаттығулар жоспары', desc:'Апта бойына орындауға арналған қысқа жоспар.',
+
+      build: () => `
+
+        <h4>Артикуляциялық жаттығулар жоспары</h4>
+
+        <p class="p-sub">Күн сайын 5–7 минут. Айна алдында орындаңыз.</p>
+
+        <table>
+
+          <tr><th>Күн</th><th>Жаттығу</th><th>Қайталау</th></tr>
+
+          <tr><td>Дүйсенбі</td><td>Күлімсіреу + Пілдің тұмсығы</td><td>5 реттен</td></tr>
+
+          <tr><td>Сейсенбі</td><td>Сағат (тіл оңға/солға)</td><td>5 реттен</td></tr>
+
+          <tr><td>Сәрсенбі</td><td>Ат шауып келеді</td><td>10 секунд x 3</td></tr>
+
+          <tr><td>Бейсенбі</td><td>Дәмді тосап</td><td>5 рет</td></tr>
+
+          <tr><td>Жұма</td><td>Балапан (ұртты үрлеу)</td><td>5 рет</td></tr>
+
+          <tr><td>Сенбі</td><td>Барлығын қайталау</td><td>2–3 реттен</td></tr>
+
+          <tr><td>Жексенбі</td><td>Демалыс / жеңіл қайталау</td><td>еркін</td></tr>
+
+        </table>`
+
+    },
+
+    { id:'m8', type:'cards', typeLabel:'Карточкалар', icon:'🧸', title:'Күнделікті әрекеттер карточкалары', desc:'Күнделікті дағдыларды визуалды ретпен үйретуге арналған карточкалар.',
+
+      build: () => `
+
+        <h4>Күнделікті әрекеттер карточкалары</h4>
+
+        <p class="p-sub">Карточкаларды ретімен қойып, әрекетті бірге орындаңыз.</p>
+
+        <div class="p-cards">
+
+          ${[['🌅','Ояну','Беті-қолын жуу'],['🥣','Таңғы ас','Қасықты қолдану'],['🪥','Тіс тазалау','Таңертең/кешке'],['🧸','Ойын','Ойыншықты жинау'],['🍲','Түскі ас','Үстел мәдениеті'],['🌙','Ұйқы','Тыныш дайындық']].map(([em,name,note])=>`
+
+            <div class="p-card"><div class="p-emoji">${em}</div><div class="p-label">${name}</div><div class="p-note">${note}</div></div>`).join('')}
+
+        </div>`
+
+    }
+
+  ];
+
+
+
+  let activeLibFilter = 'all';
+
+  let activeMaterialId = null;
+
+
+
+  function renderLibrary() {
+
+    const list = activeLibFilter === 'all' ? materials : materials.filter(m => m.type === activeLibFilter);
+
+    $('#libraryGrid').innerHTML = list.map(m => `
+
+      <article class="lib-card">
+
+        <div class="lib-icon">${m.icon}</div>
+
+        <div class="lib-type">${m.typeLabel}</div>
+
+        <h4>${m.title}</h4>
+
+        <p>${m.desc}</p>
+
+        <div class="lib-actions">
+
+          <button class="lib-btn" data-preview="${m.id}">Қарау</button>
+
+          <button class="lib-btn primary" data-download="${m.id}">Жүктеу</button>
+
+        </div>
+
+      </article>
+
+    `).join('');
+
+
+
+    $$('.lib-btn[data-preview]').forEach(btn => btn.addEventListener('click', () => openPreview(btn.dataset.preview)));
+
+    $$('.lib-btn[data-download]').forEach(btn => btn.addEventListener('click', () => downloadMaterial(btn.dataset.download)));
+
+  }
+
+
+
+  function openPreview(id) {
+
+    const m = materials.find(x => x.id === id);
+
+    if (!m) return;
+
+    activeMaterialId = id;
+
+    $('#previewTitle').textContent = m.title;
+
+    $('#previewPaper').innerHTML = m.build();
+
+    $('#previewDownloadBtn').disabled = false;
+
+    $('#previewDownloadBtn').onclick = () => downloadMaterial(id);
+
+    // scroll preview into view on small screens
+
+    if (window.innerWidth < 900) $('#materialPreview').scrollIntoView({ behavior: settings.reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+  }
+
+
+
+  function downloadMaterial(id) {
+
+    const m = materials.find(x => x.id === id);
+
+    if (!m) return;
+
+    const html = `<!DOCTYPE html>
+
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>${escapeHtml(m.title)} — Жаңа қадам</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{font-family:'Nunito',sans-serif;margin:0;padding:24px;color:#2F3A3A;background:#fff;}
+
+.wrap{max-width:900px;margin:0 auto;}
+
+.brand{font-family:'Baloo 2',sans-serif;color:#4C9E80;font-size:28px;font-weight:800;margin-bottom:4px}
+
+.sub{color:#7A8787;margin-bottom:24px;font-size:14px}
+
+h4{font-family:'Baloo 2',sans-serif;font-size:28px;margin:0 0 6px;color:#2F3C3C}
+
+.p-sub{color:#7A8787;margin:0 0 18px}
+
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{border:1px solid #E0DAD4;padding:10px 12px;text-align:left;vertical-align:top} th{background:#F7F3EE}
+
+.p-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.p-card{border:2px dashed #DDD5CC;border-radius:14px;padding:18px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+
+.p-emoji{font-size:36px}.p-label{font-weight:800;font-size:16px;color:#344040}.p-note{font-size:12px;color:#7A8787}
+
+.p-check{list-style:none;padding:0}.p-check li{padding:10px 0 10px 32px;position:relative;border-bottom:1px dashed #EBE5DF}
+
+.p-check li::before{content:'☐';position:absolute;left:0;color:#9AA8A2;font-size:18px}
+
+.p-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.p-step{border:1px solid #EBE5DF;border-radius:12px;padding:14px;text-align:center}
+
+.p-step-num{display:inline-block;width:26px;height:26px;background:#6BB89A;color:#fff;border-radius:50%;font-size:12px;font-weight:800;line-height:26px;margin-bottom:8px}
+
+.p-step-icon{font-size:30px;margin-bottom:6px}.p-step p{font-size:13px;color:#5C6A6A;margin:0;font-weight:700}
+
+.footer{margin-top:28px;padding-top:14px;border-top:1px solid #EAE3DC;font-size:12px;color:#8A8A86;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media print{body{padding:10px}}
+
+@media (max-width:700px){.p-cards{grid-template-columns:repeat(2,1fr)}.p-steps{grid-template-columns:repeat(2,1fr)}}
+
+</style></head><body><div class="wrap">
+
+<div class="brand">ЖАҢА ҚАДАМ</div>
+
+<div class="sub">«Әр кішкентай қадам – үлкен жетістік!»</div>
+
+${m.build()}
+
+<div class="footer"><span>janakadam.kz (офлайн материал)</span><span>Ата-анаға арналған қолдау</span></div>
+
+</div></body></html>`;
+
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+
+    a.download = `${m.id}-${translit(m.title)}.html`;
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    URL.revokeObjectURL(url);
+
+  }
+
+
+
+  function translit(str) {
+
+    const map = {'а':'a','ә':'a','б':'b','в':'v','г':'g','ғ':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'i','к':'k','қ':'k','л':'l','м':'m','н':'n','ң':'n','о':'o','ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ұ':'u','ү':'u','ф':'f','х':'h','һ':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ы':'y','і':'i','э':'e','ю':'yu','я':'ya',' ':'-','ь':'','ъ':''};
+
+    return str.toLowerCase().split('').map(c => map[c] !== undefined ? map[c] : (/[a-z0-9-]/.test(c) ? c : '')).join('').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'material';
+
+  }
+
+
+
+  $$('.filter-chip[data-libfilter]').forEach(chip => {
+
+    chip.addEventListener('click', () => {
+
+      $$('.filter-chip[data-libfilter]').forEach(c => c.classList.remove('active'));
+
+      chip.classList.add('active');
+
+      activeLibFilter = chip.dataset.libfilter;
+
+      renderLibrary();
+
+    });
+
+  });
+
+  // ---------- Section 9: Daily tasks + Diary ----------
+
+  const dailyPlan = [
+
+    { id:'d1', time:'5 минут', title:'Саусақ гимнастикасы', desc:'«Балапан», «Кулачок-алақан» немесе саусақ санау жаттығуын бірге жасаңыз.' },
+
+    { id:'d2', time:'5 минут', title:'Түстерді ажырату ойыны', desc:'Үйдегі 2–3 затты алып, түсін атаңыз. Бала қайталап көрсетуі мүмкін.' },
+
+    { id:'d3', time:'Күн ішінде', title:'Бір тұрмыстық дағдыны қайталау', desc:'Қол жуу, ойыншық жинау немесе өзін-өзі күту қадамының бірін бірге орындаңыз.' }
+
+  ];
+
+
+
+  function getDailyState() {
+
+    const key = 'jk_daily_' + todayISO();
+
+    return store.get(key, { done: {} });
+
+  }
+
+  function setDailyState(state) {
+
+    const key = 'jk_daily_' + todayISO();
+
+    store.set(key, state);
+
+  }
+
+  function getStarTotalForDate(iso) {
+
+    const s = store.get('jk_daily_' + iso, null);
+
+    if (!s || !s.done) return 0;
+
+    return Object.values(s.done).filter(Boolean).length;
+
+  }
+
+
+
+  function renderDaily() {
+
+    const state = getDailyState();
+
+    const d = new Date();
+
+    const weekdays = ['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'];
+
+    const months = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+
+    $('#todayDateLabel').textContent = `${weekdays[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+
+
+
+    $('#dailyTaskList').innerHTML = dailyPlan.map(t => {
+
+      const done = !!state.done[t.id];
+
+      return `
+
+      <div class="daily-task ${done ? 'completed' : ''}" data-task="${t.id}">
+
+        <button class="task-check" data-task-toggle="${t.id}" aria-label="${t.title} орындау" aria-pressed="${done}">
+
+          ${done ? '✓' : ''}
+
+        </button>
+
+        <div class="task-body">
+
+          <div class="task-meta">${t.time}</div>
+
+          <h4>${t.title}</h4>
+
+          <p>${t.desc}</p>
+
+        </div>
+
+        <div class="task-reward">⭐</div>
+
+      </div>`;
+
+    }).join('');
+
+
+
+    $$('.task-check[data-task-toggle]').forEach(btn => btn.addEventListener('click', () => {
+
+      const id = btn.dataset.taskToggle;
+
+      const st = getDailyState();
+
+      st.done[id] = !st.done[id];
+
+      setDailyState(st);
+
+      renderDaily();
+
+      renderWeekChart();
+
+      refreshHomeProgress();
+
+      if (st.done[id]) speak('Жарайсың! Жұлдызша алдың!');
+
+    }));
+
+
+
+    const count = Object.values(state.done).filter(Boolean).length;
+
+    $('#todayStars').textContent = String(count);
+
+    const cel = $('#dailyCelebration');
+
+    if (count === 0) { cel.className = 'daily-celebration'; cel.textContent = ''; }
+
+    else if (count < 3) { cel.className = 'daily-celebration show'; cel.textContent = `Жақсы бастама! Бүгін ${count} жұлдызша жинадыңыз. Жалғастырайық!`; }
+
+    else { cel.className = 'daily-celebration show'; cel.textContent = 'Керемет! Бүгінгі 3 қадам толық орындалды! Сіз бен балаңызға рақмет! 🌟🌟🌟'; }
+
+  }
+
+
+
+  function refreshHomeProgress() {
+
+    const c = getStarTotalForDate(todayISO());
+
+    $('#homeProgressValue').textContent = `${c}/3`;
+
+  }
+
+
+
+  function renderWeekChart() {
+
+    const wrap = $('#weekChart');
+
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+      const d = new Date();
+
+      d.setDate(d.getDate() - i);
+
+      const iso = d.toISOString().slice(0,10); // local approximation ok for chart
+
+      // better local iso
+
+      const off = d.getTimezoneOffset();
+
+      const local = new Date(d.getTime() - off*60000);
+
+      const localIso = local.toISOString().slice(0,10);
+
+      days.push({ date: local, iso: localIso, val: getStarTotalForDate(localIso) });
+
+    }
+
+    // fix: recompute using localIso for today key consistency
+
+    // actually our todayISO uses local; so we should match.
+
+    // rebuild with same method
+
+    const days2 = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+      const d = new Date();
+
+      d.setDate(d.getDate() - i);
+
+      const off = d.getTimezoneOffset();
+
+      const local = new Date(d.getTime() - off*60000);
+
+      const iso = local.toISOString().slice(0,10);
+
+      days2.push({ date: d, iso, val: getStarTotalForDate(iso) });
+
+    }
+
+    const today = todayISO();
+
+    wrap.innerHTML = days2.map(day => {
+
+      const h = (day.val / 3) * 100;
+
+      const isToday = day.iso === today;
+
+      return `
+
+        <div class="week-col ${isToday ? 'today' : ''}">
+
+          <div class="week-val">${day.val > 0 ? day.val + '⭐' : ''}</div>
+
+          <div class="week-bars" aria-label="${fmtDate(day.iso)}: ${day.val} жұлдызша">
+
+            <div class="week-bar ${day.val === 0 ? 'empty' : ''}" style="height:${h}%"></div>
+
+          </div>
+
+          <div class="week-day">${dayNameShort(day.date)}</div>
+
+        </div>`;
+
+    }).join('');
+
+
+
+    const sum = days2.reduce((a,b)=>a+b.val,0);
+
+    $('#weekSummary').textContent = `Соңғы 7 күнде жиналды: ${sum} жұлдызша. ${sum >= 15 ? 'Керемет тұрақтылық!' : sum >= 7 ? 'Жақсы қарқын, жалғастырыңыз!' : 'Кішкентай қадамнан бастаңыз — бәрі де есептеледі.'}`;
+
+  }
+
+
+
+  // star for actions (gamification, lightweight)
+
+  function addStarForAction(kind) {
+
+    // add a "bonus" star record (not part of 3 daily tasks, but a positive feedback)
+
+    // We keep it simple: show a small visual praise and count toward today's total in storage (separate)
+
+    const key = 'jk_bonus_' + todayISO();
+
+    const bonus = store.get(key, { count: 0 });
+
+    // don't over-count; limit small bonus
+
+    if (bonus.count < 10) {
+
+      bonus.count += 1;
+
+      store.set(key, bonus);
+
+    }
+
+  }
+
+
+
+  function burstPraise() {
+
+    // small accessible feedback in hero pill
+
+    refreshHomeProgress();
+
+  }
+
+  // ---------- Diary ----------
+
+  function getDiary() { return store.get('jk_diary', []); }
+
+  function setDiary(list) { store.set('jk_diary', list); }
+
+
+
+  function renderDiary() {
+
+    const list = getDiary().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+
+    const wrap = $('#diaryList');
+
+    if (!list.length) {
+
+      wrap.innerHTML = `<div class="diary-empty">Әзірге жазба жоқ. Алғашқы кішкентай жетістікті жазып көріңіз.</div>`;
+
+      return;
+
+    }
+
+    wrap.innerHTML = list.map(item => `
+
+      <div class="diary-item">
+
+        <div class="diary-item-top">
+
+          <h5>${escapeHtml(item.title)}</h5>
+
+          <button class="diary-del" data-del-diary="${item.id}" aria-label="Жазбаны өшіру" title="Өшіру">×</button>
+
+        </div>
+
+        <div class="diary-meta">
+
+          <span class="diary-badge date">${fmtDate(item.date)}</span>
+
+          <span class="diary-badge">${escapeHtml(item.area || '')}</span>
+
+        </div>
+
+        ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ''}
+
+      </div>
+
+    `).join('');
+
+
+
+    $$('.diary-del[data-del-diary]').forEach(btn => btn.addEventListener('click', () => {
+
+      const id = btn.dataset.delDiary;
+
+      if (!confirm('Бұл жазбаны өшіру керек пе?')) return;
+
+      setDiary(getDiary().filter(x => x.id !== id));
+
+      renderDiary();
+
+    }));
+
+  }
+
+
+
+  $('#diaryForm').addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    const title = $('#diaryTitle').value.trim();
+
+    if (!title) return;
+
+    const entry = {
+
+      id: uid(),
+
+      date: $('#diaryDate').value || todayISO(),
+
+      title,
+
+      area: $('#diaryArea').value,
+
+      note: $('#diaryNote').value.trim()
+
+    };
+
+    const list = getDiary();
+
+    list.push(entry);
+
+    setDiary(list);
+
+    $('#diaryForm').reset();
+
+    $('#diaryDate').value = todayISO();
+
+    renderDiary();
+
+    speak('Жетістік сақталды!');
+
+    // small inline confirmation
+
+    const btn = $('#diaryForm button[type="submit"]');
+
+    const old = btn.textContent;
+
+    btn.textContent = 'Сақталды ✓';
+
+    btn.disabled = true;
+
+    setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1400);
+
+  });
+
+
+
+  $('#clearDiaryBtn').addEventListener('click', () => {
+
+    if (!getDiary().length) return;
+
+    if (!confirm('Барлық жетістік жазбасын өшіру керек пе?')) return;
+
+    setDiary([]);
+
+    renderDiary();
+
+  });
+
+
+
+  // ---------- Chat / Aiyala ----------
+
+  const aiylaAnswers = {
+
+    refuse: {
+
+      q: 'Балам тапсырманы орындаудан бас тартса не істеймін?',
+
+      a: 'Бұл жиі кездеседі. Тапсырманы кішірейтіңіз (2–3 минут), таңдау беріңіз («қызыл ма, көк пе?»), және жеңіл сәттен бастаңыз. Орындалған бөлігін бірден мақтаңыз. Мәжбүрлемеңіз — жайлы орта маңызды. 😊'
+
+    },
+
+    organize: {
+
+      q: 'Үйде сабақты қалай ұйымдастырамын?',
+
+      a: 'Күніне 10–15 минуттан бастаңыз. Бір уақытта бір ғана мақсат қойыңыз. Тыныш орын таңдаңыз, бала сергек кезде жасаңыз. Сабақты сәтті аяқтаңыз — балада «мен істей алдым» сезімі қалсын.'
+
+    },
+
+    newskill: {
+
+      q: 'Бала жаңа дағдыларды қалай меңгереді?',
+
+      a: 'Қайталау арқылы. Дағдыны ұсақ қадамға бөліңіз, алдымен бірге орындаңыз, кейін көмекті азайтыңыз. Көрнекілік (сурет, карточка) өте пайдалы. Қате — үйрену бөлігі, сабыр сақтаңыз.'
+
+    },
+
+    independence: {
+
+      q: 'Баланың өздігінен әрекет етуін қалай қолдаймын?',
+
+      a: 'Кішкентай таңдау беріңіз, уақыт беріңіз, асықтырмаңыз. Бала орнына бәрін істеп бермеңіз — күтіп көру де маңызды. Талпынысын мақтаңыз, нәтижесі мінсіз болмаса да.'
+
+    },
+
+    communication: {
+
+      q: 'Баламен қарым-қатынасты қалай жақсартамын?',
+
+      a: 'Күніне 10–15 минут тек балаға арналған уақыт бөліңіз. Оның қызығушылығына қосылыңыз. Эмоциясын атаңыз: «Сен қуанып тұрсың». Көп сұрақ емес, жылы назар маңызды.'
+
+    },
+
+    tired: {
+
+      q: 'Шаршадым, не істеймін?',
+
+      a: 'Өзіңізге қамқор болу — маңызды. 10 минут демалыс, тыныс алу, жақын адаммен сөйлесу көмектеседі. Сіз жалғыз емессіз. Кішкентай қадам да — үлкен еңбек. 💛'
+
+    }
+
+  };
+
+
+
+  function addChatMessage(text, who='aiyla') {
+
+    const wrap = $('#chatMessages');
+
+    const div = document.createElement('div');
+
+    div.className = `msg msg-${who}`;
+
+    div.innerHTML = `<div class="msg-bubble">${escapeHtml(text)}</div>`;
+
+    wrap.appendChild(div);
+
+    wrap.scrollTop = wrap.scrollHeight;
+
+  }
+
+
+
+  function handleAsk(key) {
+
+    const item = aiylaAnswers[key];
+
+    if (!item) return;
+
+    addChatMessage(item.q, 'user');
+
+    setTimeout(() => {
+
+      addChatMessage(item.a, 'aiyla');
+
+      speak(item.a);
+
+    }, 250);
+
+  }
+
+
+
+  $$('.quick-btn[data-ask]').forEach(btn => btn.addEventListener('click', () => handleAsk(btn.dataset.ask)));
+
+
+
+  // Sound toggles
+
+  $('#soundToggle').addEventListener('click', () => { settings.sound = !settings.sound; saveSettings(); applySettings(); if (settings.sound) speak('Дыбыс қосылды.'); });
+
+  $('#soundToggle2').addEventListener('change', (e) => { settings.sound = e.target.checked; saveSettings(); applySettings(); if (settings.sound) speak('Дыбыс қосылды.'); });
+
+  $('#motionToggle').addEventListener('change', (e) => { settings.reduceMotion = e.target.checked; saveSettings(); applySettings(); });
+
+
+
+  // ---------- Init ----------
+
+  function init() {
+
+    applySettings();
+
+    renderUnderstand('intellect');
+
+    renderExercises();
+
+    renderColors();
+
+    renderShapes();
+
+    renderSort();
+
+    renderSize();
+
+    renderMatch();
+
+    renderDiff();
+
+    renderArtic();
+
+    renderSkill('wash');
+
+    renderEmotions();
+
+    renderSpecialists();
+
+    renderLibrary();
+
+    renderDaily();
+
+    renderDiary();
+
+    renderWeekChart();
+
+    refreshHomeProgress();
+
+
+
+    // default date
+
+    $('#diaryDate').value = todayISO();
+
+
+
+    // open preview of first material
+
+    openPreview(materials[0].id);
+
+
+
+    // route from hash
+
+    const route = (location.hash || '#home').replace('#','');
+
+    const exists = $(`#page-${route}`);
+
+    showPage(exists ? route : 'home', { updateHash: false, noScroll: true });
+
+
+
+    // make nav close on outside click
+
+    document.addEventListener('click', (e) => {
+
+      const nav = $('#mainNav');
+
+      const toggle = $('#menuToggle');
+
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+
+        nav.classList.remove('open');
+
+        toggle.setAttribute('aria-expanded', 'false');
+
+      }
+
+    });
+
+  }
+
+
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+
+  else init();
+
+
+
+})();
+
