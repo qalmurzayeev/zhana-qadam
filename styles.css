@@ -155,8 +155,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: absolute; width: 280px; height: 280px; background: radial-gradient(circle, #FDEFD9 0%, rgba(253,239,217,0) 70%);
   top: 30px; left: 50%; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
 }
-.aiyla-avatar { position: relative; width: min(320px, 90%); margin: 0 auto; }
-.aiyla-avatar svg { width: 100%; height: auto; display: block; }
+.aiyla-avatar { position: relative; width: min(360px, 94%); margin: 0 auto; }
+.aiyla-avatar svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(90,70,60,0.08)); }
 .aiyla-speech {
   background: #fff; border: 1px solid #EFE6DF; border-radius: 20px;
   padding: 20px 22px; margin: 4px auto 10px; text-align: left; position: relative;
