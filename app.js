@@ -855,13 +855,13 @@
               <span class="spec-role">${s.role}</span>
             </span>
           </span>
-          <span class="spec-chevron" aria-hidden="true">${open ? '?' : '+'}</span>
+          <span class="spec-chevron" aria-hidden="true">${open ? '−' : '+'}</span>
         </button>
         <div class="spec-body" ${open ? '' : 'hidden'}>
           <div class="spec-body-inner">
             <p class="sp-desc">${s.desc}</p>
-            <h4 class="spec-advice-title">???-????? ?????:</h4>
-            <ul class="checklist">${s.advice.map(a=>`<li><span class="ck">?</span><span>${a}</span></li>`).join('')}</ul>
+            <h4 class="spec-advice-title">Ата-анаға кеңес:</h4>
+            <ul class="checklist">${s.advice.map(a=>`<li><span class="ck">✓</span><span>${a}</span></li>`).join('')}</ul>
           </div>
         </div>
       </div>`;
