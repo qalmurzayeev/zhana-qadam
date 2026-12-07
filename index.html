@@ -1,0 +1,930 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ЖАҢА ҚАДАМ — ерекше білім беру қажеттіліктері бар балалардың ата-аналарына арналған интерактивті дамыту платформасы.">
+  <title>ЖАҢА ҚАДАМ — Ата-анаға қолдау платформасы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <button class="brand" data-route="home" aria-label="????? ????? ???">
+        <span class="brand-mark">
+          <img src="1.png" alt="???? ????? ????????" class="brand-logo-img">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">???? ?????</span>
+          <span class="brand-tag">???-????? ?????? ???????????</span>
+        </span>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Мәзірді ашу">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Негізгі навигация">
+        <button class="nav-link active" data-route="home">Басты бет</button>
+        <button class="nav-link" data-route="understand">Баламды түсінемін</button>
+        <button class="nav-link" data-route="home-dev">Үйде дамимыз</button>
+        <button class="nav-link" data-route="speech">Сөйлесейік</button>
+        <button class="nav-link" data-route="skills">Өзім жасай аламын</button>
+        <button class="nav-link" data-route="emotions">Эмоция</button>
+        <button class="nav-link" data-route="support">Маман кеңесі</button>
+        <button class="nav-link" data-route="library">Кітапхана</button>
+        <button class="nav-link" data-route="daily">Бүгін жаңа қадам</button>
+        <button class="nav-link" data-route="aiyla">Аяла</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="container hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Ерекше балалардың ата-аналарына арналған платформа</p>
+          <h1 class="hero-title">
+            <span class="title-accent">Балаңыздың дамуына</span>
+            бірге қадам басайық!
+          </h1>
+          <p class="hero-lead">
+            «ЖАҢА ҚАДАМ» — қазақ тіліндегі заманауи интерактивті платформа. Мұнда ата-аналар 
+            баланың ерекшелігін түсінуге, үйде дамытуды ұйымдастыруға, мамандар кеңесін алуға 
+            және әр күнгі кішкентай жетістіктерді байқауға арналған нақты көмек табады.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-route="daily">
+              <span>Көмек алуды бастау</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="btn btn-secondary" data-route="understand">Платформамен танысу</button>
+          </div>
+          <div class="hero-mottoes">
+            <div class="motto">
+              <span class="motto-icon">🌱</span>
+              <span>«Әр балаға мүмкіндік, әр ата-анаға қолдау!»</span>
+            </div>
+            <div class="motto">
+              <span class="motto-icon">⭐</span>
+              <span>«Әр кішкентай қадам – үлкен жетістік!»</span>
+            </div>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="trust-num">10</span><span class="trust-label">пайдалы бөлім</span></div>
+            <div class="trust-item"><span class="trust-num">100%</span><span class="trust-label">қазақ тілінде</span></div>
+            <div class="trust-item"><span class="trust-num">♥</span><span class="trust-label">ата-анаға қолдау</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="aiyla-card">
+            <div class="aiyla-glow" aria-hidden="true"></div>
+            <div class="aiyla-avatar" aria-hidden="true">
+              <!-- Friendly character SVG -->
+              <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Аяла кейіпкері">
+                <defs>
+                  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FBE3D2"/>
+                    <stop offset="100%" stop-color="#F2CDB8"/>
+                  </linearGradient>
+                  <linearGradient id="hair" x1="0" y1="0" x2="0.3" y2="1">
+                    <stop offset="0%" stop-color="#5A3E36"/>
+                    <stop offset="100%" stop-color="#3D2A25"/>
+                  </linearGradient>
+                  <linearGradient id="dress" x1="0" y1="0" x2="0.2" y2="1">
+                    <stop offset="0%" stop-color="#8FD8BF"/>
+                    <stop offset="100%" stop-color="#5FB89A"/>
+                  </linearGradient>
+                  <linearGradient id="dress2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F7C3C0"/>
+                    <stop offset="100%" stop-color="#F0A8A4"/>
+                  </linearGradient>
+                </defs>
+                <!-- background sparkles -->
+                <g fill="#F7C98E">
+                  <circle cx="40" cy="70" r="4"/><circle cx="280" cy="90" r="5"/><circle cx="55" cy="260" r="3"/><circle cx="275" cy="250" r="4"/>
+                  <path d="M260 50l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#F4A7A3"/>
+                  <path d="M60 300l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#7BC9A6"/>
+                </g>
+                <!-- body/dress -->
+                <path d="M95 320 C90 270 105 230 130 210 L190 210 C215 230 230 270 225 320 Z" fill="url(#dress)"/>
+                <path d="M130 210 L160 250 L190 210 Z" fill="url(#dress2)"/>
+                <ellipse cx="160" cy="320" rx="75" ry="18" fill="#EADFD6"/>
+                <!-- collar -->
+                <path d="M140 205 Q160 225 180 205" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <!-- neck -->
+                <rect x="148" y="175" width="24" height="35" rx="10" fill="url(#skin)"/>
+                <!-- face -->
+                <ellipse cx="160" cy="130" rx="62" ry="68" fill="url(#skin)"/>
+                <!-- hair back -->
+                <path d="M98 135 C92 90 110 55 160 48 C210 55 228 90 222 135 C225 150 220 170 210 185 L210 140 C210 110 190 90 160 90 C130 90 110 110 110 140 L110 185 C100 170 95 150 98 135 Z" fill="url(#hair)"/>
+                <!-- bangs -->
+                <path d="M105 125 C108 95 130 78 160 75 C190 78 212 95 215 125 C205 115 190 108 175 112 C168 100 152 100 145 112 C130 108 115 115 105 125 Z" fill="url(#hair)"/>
+                <!-- cheeks -->
+                <ellipse cx="125" cy="145" rx="10" ry="7" fill="#F2A9A5" opacity="0.6"/>
+                <ellipse cx="195" cy="145" rx="10" ry="7" fill="#F2A9A5" opacity="0.6"/>
+                <!-- eyes -->
+                <g class="aiyla-eyes">
+                  <ellipse cx="138" cy="130" rx="6" ry="7" fill="#3D2A25"/>
+                  <ellipse cx="182" cy="130" rx="6" ry="7" fill="#3D2A25"/>
+                  <circle cx="140" cy="127" r="2.2" fill="#fff"/>
+                  <circle cx="184" cy="127" r="2.2" fill="#fff"/>
+                </g>
+                <!-- eyebrows -->
+                <path d="M126 115 Q138 109 150 114" fill="none" stroke="#5A3E36" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M170 114 Q182 109 194 115" fill="none" stroke="#5A3E36" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- nose & mouth -->
+                <path d="M158 132 Q162 142 158 146" fill="none" stroke="#D8A89A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M145 158 Q160 170 175 158" fill="none" stroke="#C96B6B" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- arms -->
+                <path d="M118 235 C95 250 80 265 78 285" fill="none" stroke="url(#dress)" stroke-width="22" stroke-linecap="round"/>
+                <path d="M202 235 C225 250 240 265 242 285" fill="none" stroke="url(#dress)" stroke-width="22" stroke-linecap="round"/>
+                <!-- hands waving -->
+                <circle cx="75" cy="288" r="12" fill="url(#skin)"/>
+                <circle cx="245" cy="288" r="12" fill="url(#skin)"/>
+                <!-- little heart badge -->
+                <g transform="translate(200 240)">
+                  <circle cx="0" cy="0" r="18" fill="#FFF6F1"/>
+                  <path d="M0 8 C-10 -2 -12 -8 -6 -12 C-2 -14 2 -12 0 -8 C-2 -12 2 -14 6 -12 C12 -8 10 -2 0 8 Z" fill="#F08F8A"/>
+                </g>
+                <!-- flower in hair -->
+                <g transform="translate(210 95)">
+                  <circle cx="0" cy="0" r="5" fill="#F7C98E"/>
+                  <circle cx="0" cy="-9" r="5" fill="#F4B7B2"/>
+                  <circle cx="8" cy="-3" r="5" fill="#F4B7B2"/>
+                  <circle cx="5" cy="7" r="5" fill="#F4B7B2"/>
+                  <circle cx="-5" cy="7" r="5" fill="#F4B7B2"/>
+                  <circle cx="-8" cy="-3" r="5" fill="#F4B7B2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="aiyla-speech">
+              <p class="aiyla-speech-label">Аяла сізбен бірге</p>
+              <p class="aiyla-speech-text" id="aiylaHeroText">
+                «Сәлеметсіз бе! Мен Аяла боламын! Сізді “Жаңа қадам” платформасында көргеніме қуаныштымын. Балаңыздың дамуына бірге қолдау көрсетейік!»
+              </p>
+              <button class="btn btn-small btn-soft" id="aiylaGreetBtn">Аяламен амандасу</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Платформа бөлімдері</p>
+            <h2>Сізге қажетті көмек бір жерде</h2>
+            <p class="section-lead">Он негізгі бөлім ата-ананың нақты сұрақтарына жауап беруге және баламен күнделікті жұмысты жеңілдетуге арналған.</p>
+          </div>
+          <div class="daily-progress-pill" id="homeProgressPill" title="Бүгінгі прогресс">
+            <span class="pill-label">Бүгінгі қадам</span>
+            <span class="pill-value" id="homeProgressValue">0/3</span>
+          </div>
+        </div>
+        <div class="cards-grid nav-cards">
+          <button class="feature-card" data-route="understand">
+            <div class="card-icon" style="--ic:#7BC9A6"><span>🧩</span></div>
+            <h3>Баламды түсінемін</h3>
+            <p>Даму ерекшеліктері туралы түсінікті әрі сенімді ақпарат.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="home-dev">
+            <div class="card-icon" style="--ic:#F7C98E"><span>🏡</span></div>
+            <h3>Үйде бірге дамимыз</h3>
+            <p>Моторика, зейін, ойлау үшін үй тапсырмалары мен ойындар.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="speech">
+            <div class="card-icon" style="--ic:#A9D7F3"><span>💬</span></div>
+            <h3>Сөйлесейік, бірге үйренейік</h3>
+            <p>Артикуляция, тыныс алу және сөйлеуді дамыту жаттығулары.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="skills">
+            <div class="card-icon" style="--ic:#F4B7B2"><span>🧼</span></div>
+            <h3>Мен өзім жасай аламын</h3>
+            <p>Күнделікті өмірлік дағдыларды қадамдап үйрету.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="emotions">
+            <div class="card-icon" style="--ic:#CDB7F6"><span>💛</span></div>
+            <h3>Эмоция және қарым-қатынас</h3>
+            <p>Баланың сезімін түсіну және қолдау тәсілдері.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="support">
+            <div class="card-icon" style="--ic:#9FD9C5"><span>🤝</span></div>
+            <h3>Маман кеңесі және қолдау</h3>
+            <p>Мамандардың ұсыныстары және ата-анаға психологиялық қолдау.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="library">
+            <div class="card-icon" style="--ic:#F6C48F"><span>📚</span></div>
+            <h3>Пайдалы материалдар</h3>
+            <p>Карточкалар, чек-парақтар және басып шығаруға дайын құралдар.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="daily">
+            <div class="card-icon" style="--ic:#F2A9C2"><span>🌟</span></div>
+            <h3>Бүгін жаңа қадам</h3>
+            <p>Күнделікті 3 тапсырма, жұлдызшалар және жетістік күнделігі.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <button class="feature-card" data-route="aiyla">
+            <div class="card-icon" style="--ic:#BFE3A8"><span>🦋</span></div>
+            <h3>Виртуалды көмекші Аяла</h3>
+            <p>Жиі сұрақтарға жауап және жылдам бағыт-бағдар.</p>
+            <span class="card-link">Ашу →</span>
+          </button>
+          <div class="feature-card feature-card-note">
+            <div class="card-icon" style="--ic:#7BC9A6"><span>☀️</span></div>
+            <h3>Кішкентай қадам — үлкен өзгеріс</h3>
+            <p>Балаңызбен күніне бірнеше минут жұмыстың өзі маңызды нәтиже береді. Біз сізбен біргеміз.</p>
+            <div class="note-sign">— Жаңа қадам командасы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block principles">
+        <div class="principle-card">
+          <div class="principle-icon">🫶</div>
+          <h3>Қолдау</h3>
+          <p>Ата-ана өзін жалғыз сезінбейтін, түсінікті әрі жылы орта.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🔬</div>
+          <h3>Сенімділік</h3>
+          <p>Мамандар тәжірибесіне сүйенген, қолдануға жарамды ұсыныстар.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🎯</div>
+          <h3>Қарапайымдылық</h3>
+          <p>Үйде, арнайы құралсыз-ақ орындауға болатын жаттығулар.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🌈</div>
+          <h3>Оң көзқарас</h3>
+          <p>Балаңызды салыстырмай, оның өз жетістігін бірге байқаймыз.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 2. BALAMDY TUSINEMIN -->
+    <section class="page" id="page-understand">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">2-бөлім</p>
+          <h2>Баламды түсінемін</h2>
+          <p class="section-lead">Баланың даму ерекшелігін түсіну — қолдаудың алғашқы және ең маңызды қадамы. Төменде ата-анаға түсінікті тілмен берілген қысқаша ақпарат пен практикалық кеңестер бар.</p>
+        </div>
+
+        <div class="info-layout">
+          <div class="info-aside">
+            <p class="aside-title">Тақырыптар</p>
+            <button class="aside-btn active" data-understand="intellect">Зияттық даму ерекшелігі</button>
+            <button class="aside-btn" data-understand="autism">Аутизм спектрі</button>
+            <button class="aside-btn" data-understand="speech">Сөйлеу тілінің бұзылысы</button>
+            <button class="aside-btn" data-understand="hearing">Есту ерекшелігі</button>
+            <button class="aside-btn" data-understand="vision">Көру ерекшелігі</button>
+            <button class="aside-btn" data-understand="motor">Тірек-қимыл бұзылысы</button>
+            <button class="aside-btn" data-understand="complex">Күрделі даму ерекшелігі</button>
+            <div class="aside-note">
+              <strong>Есте сақтаңыз:</strong> Әр бала бірегей. Мұндағы ақпарат жалпы бағыт береді, ал нақты жоспарды маман баланың жағдайына қарай ұсынады.
+            </div>
+          </div>
+          <div class="info-content" id="understandContent">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOME DEVELOPMENT -->
+    <section class="page" id="page-home-dev">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">3-бөлім</p>
+          <h2>Үйде бірге дамимыз</h2>
+          <p class="section-lead">Арнайы құралдың көбін үйдегі қарапайым заттармен алмастыруға болады. Ең бастысы — қысқа, көңілді және тұрақты жаттығу.</p>
+        </div>
+
+        <div class="filter-bar" id="devFilter">
+          <button class="filter-chip active" data-filter="all">Барлығы</button>
+          <button class="filter-chip" data-filter="fine">Ұсақ моторика</button>
+          <button class="filter-chip" data-filter="gross">Ірі моторика</button>
+          <button class="filter-chip" data-filter="cognitive">Таным</button>
+          <button class="filter-chip" data-filter="sensory">Сенсорика</button>
+          <button class="filter-chip" data-filter="attention">Зейін/есте сақтау</button>
+        </div>
+
+        <div class="exercise-grid" id="exerciseGrid">
+          <!-- JS renders -->
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Интерактивті тапсырмалар</h3>
+            <p>Балаңызбен бірге экранда орындаңыз. Дұрыс жауап үшін мақтау шығады.</p>
+          </div>
+          <div class="interactive-grid">
+            <div class="play-card" id="game-colors">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Түстерді ажырату</h4>
+              </div>
+              <p class="play-instruction" id="colorInstruction">Қызыл түсті таңдаңыз</p>
+              <div class="color-options" id="colorOptions"></div>
+              <p class="play-feedback" id="colorFeedback" aria-live="polite"></p>
+            </div>
+
+            <div class="play-card" id="game-shapes">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Пішіндерді сәйкестендір</h4>
+              </div>
+              <p class="play-instruction">Заттың пішінін таңдаңыз: <strong id="shapePrompt">доп</strong></p>
+              <div class="shape-options" id="shapeOptions"></div>
+              <p class="play-feedback" id="shapeFeedback" aria-live="polite"></p>
+            </div>
+
+            <div class="play-card" id="game-sort">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Заттарды топтастыру</h4>
+              </div>
+              <p class="play-instruction">Затты дұрыс топқа апарыңыз: <strong id="sortItemName">алма</strong></p>
+              <div class="sort-baskets">
+                <button class="basket" data-basket="fruits">🍎 Жемістер</button>
+                <button class="basket" data-basket="animals">🐾 Жануарлар</button>
+              </div>
+              <div class="sort-item-display" id="sortItemEmoji">🍎</div>
+              <p class="play-feedback" id="sortFeedback" aria-live="polite"></p>
+            </div>
+
+            <div class="play-card" id="game-size">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Үлкен және кішкентай</h4>
+              </div>
+              <p class="play-instruction" id="sizeInstruction">Қайсысы үлкен? Басып көрсетіңіз</p>
+              <div class="size-options" id="sizeOptions">
+                <button class="size-btn" data-size="big" aria-label="Үлкен">🐘</button>
+                <button class="size-btn" data-size="small" aria-label="Кішкентай">🐭</button>
+              </div>
+              <p class="play-feedback" id="sizeFeedback" aria-live="polite"></p>
+            </div>
+
+            <div class="play-card" id="game-match">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Заттарды жұптастыру</h4>
+              </div>
+              <p class="play-instruction">Бірдей жұпты табыңыз (екеуін басыңыз)</p>
+              <div class="match-grid" id="matchGrid"></div>
+              <p class="play-feedback" id="matchFeedback" aria-live="polite"></p>
+            </div>
+
+            <div class="play-card" id="game-puzzle">
+              <div class="play-card-head">
+                <span class="play-tag">Ойын</span>
+                <h4>Суреттегі айырмашылық</h4>
+              </div>
+              <p class="play-instruction">Екі қатарды салыстырыңыз. Қайсысы жоқ? Төменнен таңдаңыз.</p>
+              <div class="diff-row" id="diffRowA"></div>
+              <div class="diff-row diff-row-missing" id="diffRowB"></div>
+              <div class="diff-options" id="diffOptions"></div>
+              <p class="play-feedback" id="diffFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. SPEECH -->
+    <section class="page" id="page-speech">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">4-бөлім</p>
+          <h2>Сөйлесейік, бірге үйренейік</h2>
+          <p class="section-lead">Сөйлеу — күнделікті жылы қарым-қатынас арқылы дамиды. Мұнда қысқа, қызықты және қайталауға ыңғайлы жаттығулар жинақталған.</p>
+        </div>
+
+        <div class="speech-layout">
+          <div class="speech-main">
+            <div class="subsection-head">
+              <h3>Артикуляциялық гимнастика</h3>
+              <p>Айна алдында отырып орындаңыз. Әр жаттығуды 3–5 рет қайталаңыз. Бұл — ойын, жарыс емес.</p>
+            </div>
+            <div class="artic-grid" id="articGrid">
+              <!-- JS renders articulation cards -->
+            </div>
+          </div>
+
+          <div class="speech-side">
+            <div class="soft-panel">
+              <h3>Тыныс алу жаттығулары</h3>
+              <ul class="check-list">
+                <li><span class="cl-icon">🌼</span><div><strong>Гүлді иіскейміз</strong><p>Мұрынмен баяу иіскеп, ауыздан жай шығарамыз (3–5 рет).</p></div></li>
+                <li><span class="cl-icon">🎈</span><div><strong>Шарды үрлейміз</strong><p>Ауызды «о» қылып, алақандағы қиялдағы шарды үрлейміз.</p></div></li>
+                <li><span class="cl-icon">🕯️</span><div><strong>Шамды өшіреміз</strong><p>Бір рет қатты, сосын ақырын үрлеу. Бала күшті сезінеді.</p></div></li>
+                <li><span class="cl-icon">🐢</span><div><strong>Баяу дем</strong><p>4 сан иіскеп, 4 сан ұстап, 4 сан шығарамыз. Тыныштандырады.</p></div></li>
+              </ul>
+            </div>
+
+            <div class="soft-panel">
+              <h3>Сөздік қорды байыту</h3>
+              <div class="word-chips">
+                <button class="word-chip" data-word="алма">🍎 алма</button>
+                <button class="word-chip" data-word="доп">⚽ доп</button>
+                <button class="word-chip" data-word="мысық">🐱 мысық</button>
+                <button class="word-chip" data-word="су">💧 су</button>
+                <button class="word-chip" data-word="ана">🤱 ана</button>
+                <button class="word-chip" data-word="үй">🏠 үй</button>
+              </div>
+              <div class="word-practice" id="wordPractice">
+                <p class="word-practice-prompt">Сөзді басыңыз — бірге қайталаймыз</p>
+                <div class="word-practice-big" id="wordPracticeBig">🍎</div>
+                <p class="word-practice-word" id="wordPracticeWord">алма</p>
+                <p class="word-practice-tip" id="wordPracticeTip">«Бұл — алма. Алма қызыл. Алма дәмді» деп қайталаңыз.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Сөйлеу ойындары мен қарым-қатынас</h3>
+          </div>
+          <div class="tips-grid">
+            <div class="tip-card"><div class="tip-icon">🖼️</div><h4>Сурет бойынша әңгіме</h4><p>Суреттегі затты көрсетіп: «Бұл не?», «Ол не істеп жатыр?» деп сұраңыз. Бала жауабын күтіңіз.</p></div>
+            <div class="tip-card"><div class="tip-icon">🔁</div><h4>Қайталау — үйренудің кілті</h4><p>Қарапайым сөзді күніне бірнеше рет қайталаңыз: «су», «бер», «ана», «тағы». Қысқа сөйлем қолданыңыз.</p></div>
+            <div class="tip-card"><div class="tip-icon">👀</div><h4>Баланың көз деңгейінде</h4><p>Сөйлегенде баланың көз деңгейіне түсу — назарын аударуға және байланысты нығайтуға көмектеседі.</p></div>
+            <div class="tip-card"><div class="tip-icon">🤲</div><h4>Ым мен сөз бірге</h4><p>Сөзді қимылмен сүйемелдеңіз. «Кел» — қолмен шақыру, «Бітті» — алақанды көрсету. Бұл түсінуді жеңілдетеді.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LIFE SKILLS -->
+    <section class="page" id="page-skills">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">5-бөлім</p>
+          <h2>Мен өзім жасай аламын</h2>
+          <p class="section-lead">Өздігінен қызмет ету дағдылары баланың сенімділігін арттырады. Бір дағдыны таңдап, оны бірнеше күн бойы қайталаған тиімді.</p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-menu" id="skillsMenu">
+            <button class="skill-tab active" data-skill="wash">🧼 Қол жуу</button>
+            <button class="skill-tab" data-skill="teeth">🪥 Тіс тазалау</button>
+            <button class="skill-tab" data-skill="dress">👕 Киіну</button>
+            <button class="skill-tab" data-skill="eat">🍽️ Тамақтану мәдениеті</button>
+            <button class="skill-tab" data-skill="toys">🧸 Ойыншық жинау</button>
+            <button class="skill-tab" data-skill="toilet">🚻 Дәретхана дағдысы</button>
+            <button class="skill-tab" data-skill="routine">📅 Күн тәртібі</button>
+            <button class="skill-tab" data-skill="safety">🛡️ Қауіпсіздік</button>
+          </div>
+          <div class="skill-detail" id="skillDetail">
+            <!-- JS renders -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 6. EMOTIONS -->
+    <section class="page" id="page-emotions">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">6-бөлім</p>
+          <h2>Эмоция және қарым-қатынас</h2>
+          <p class="section-lead">Баланың эмоциясын атау және қабылдау — оны тыныштандырудың алғашқы қадамы. Карточканы басып, баланы қалай қолдауға болатынын көріңіз.</p>
+        </div>
+
+        <div class="emotion-layout">
+          <div class="emotion-grid" id="emotionGrid">
+            <!-- JS renders -->
+          </div>
+          <div class="emotion-detail" id="emotionDetail">
+            <div class="emotion-detail-empty">
+              <div class="empty-ill">💛</div>
+              <p>Эмоция карточкасын таңдаңыз</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Жағдаяттық көмек</h3>
+            <p>Ата-ананың жиі кездесетін сұрақтарына қысқаша жауап.</p>
+          </div>
+          <div class="situation-grid">
+            <details class="situation-card">
+              <summary>Бала ашуланғанда не істеу керек?</summary>
+              <div class="situation-body">
+                <ul>
+                  <li>Өзіңізді тыныш ұстаңыз — сіздің тыныштығыңыз балаға беріледі.</li>
+                  <li>Қауіпсіздікті тексеріңіз, бірақ көп сөйлемеңіз.</li>
+                  <li>Эмоцияны атаңыз: «Сен қазір ашулысың, мен түсінемін».</li>
+                  <li>Тынышталуға орын ұсыныңыз (жастық, бұрыш, сүйікті зат).</li>
+                  <li>Ашуы басылған соң ғана қысқа түсіндіріңіз.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="situation-card">
+              <summary>Бала қорыққанда қалай көмектесу керек?</summary>
+              <div class="situation-body">
+                <ul>
+                  <li>Қорқынышын жоққа шығармаңыз («Қорықпа, ештеңе жоқ» демеңіз).</li>
+                  <li>Жаныңызда болыңыз, қажет болса құшақтаңыз.</li>
+                  <li>Қорқынышты жай сөзбен атаңыз және қауіпсіз екенін көрсетіңіз.</li>
+                  <li>Баланы баяу тыныс алуға шақырыңыз (бірге «шар үрлеу» ойыны).</li>
+                  <li>Жаңа жағдайды алдын ала таныстырып, кішкентай қадаммен үйретіңіз.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="situation-card">
+              <summary>Баламен қалай қарым-қатынас орнатуға болады?</summary>
+              <div class="situation-body">
+                <ul>
+                  <li>Күніне 10–15 минут тек балаға арналған уақыт бөліңіз.</li>
+                  <li>Оның іс-әрекетін бақылап, қызығушылығына қосылыңыз.</li>
+                  <li>Қарапайым, қысқа сөйлемдер қолданыңыз.</li>
+                  <li>Баланы тыңдаңыз — сөзін бөлмей, көзге қарап.</li>
+                  <li>Кішкентай жетістікті де байқап, жылы сөз айтыңыз.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="situation-card">
+              <summary>Баланың эмоциясын қалай түсінуге болады?</summary>
+              <div class="situation-body">
+                <ul>
+                  <li>Мінез-құлық — баланың хабарламасы. «Не айтқысы келеді?» деп ойланыңыз.</li>
+                  <li>Жағдайды бақылаңыз: аштық, шаршау, шу, жаңа орта әсер етуі мүмкін.</li>
+                  <li>Бет-әлпет, дауыс, дене қимылына назар аударыңыз.</li>
+                  <li>Эмоцияны сөзбен атауға үйретіңіз: «Бұл — қуаныш», «Бұл — реніш».</li>
+                  <li>Эмоция күнделігін жүргізу — себептерді көруге көмектеседі.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SUPPORT -->
+    <section class="page" id="page-support">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">7-бөлім</p>
+          <h2>Маман кеңесі және ата-аналарға психологиялық қолдау</h2>
+          <p class="section-lead">Сіз жалғыз емессіз. Кәсіби мамандардың бағыты мен ата-ананың өзіне қамқор болу жолдары — осы жерде.</p>
+        </div>
+
+        <div class="support-layout">
+          <div class="specialists">
+            <h3 class="block-title">Мамандар кеңесі</h3>
+            <div class="specialist-grid" id="specialistGrid">
+              <!-- JS renders -->
+            </div>
+          </div>
+          <div class="specialist-detail" id="specialistDetail">
+            <!-- JS renders -->
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Ата-аналарға психологиялық қолдау</h3>
+            <p>Баланы қолдау үшін алдымен өзіңізге қамқор болу маңызды.</p>
+          </div>
+          <div class="support-cards">
+            <div class="support-card"><div class="sc-icon">🌿</div><h4>Шаршауды жеңу</h4><p>Күніне 10 минут өзіңізге тыныш уақыт бөліңіз. Демалу — әлсіздік емес, күш жинау.</p></div>
+            <div class="support-card"><div class="sc-icon">☕</div><h4>Өзіне уақыт бөлу</h4><p>Ұнайтын кішкентай ісіңізді қалдырмаңыз: шай, серуен, қысқа әңгіме. Бұл сіздің ресурсыңыз.</p></div>
+            <div class="support-card"><div class="sc-icon">💬</div><h4>Кінә сезімімен жұмыс</h4><p>Өзіңізді кінәламаңыз. Сіз қолыңыздан келгеннің бәрін жасап жатырсыз — бұл жеткілікті.</p></div>
+            <div class="support-card"><div class="sc-icon">🤗</div><h4>Отбасындағы қолдау</h4><p>Жауапкершілікті бөлісіңіз. Жақындарыңыздан нақты көмек сұрауға қорықпаңыз.</p></div>
+            <div class="support-card"><div class="sc-icon">🌈</div><h4>Салыстырмау</h4><p>Әр баланың даму қарқыны әртүрлі. Балаңызды басқа балалармен емес, өз өткен күнімен салыстырыңыз.</p></div>
+            <div class="support-card"><div class="sc-icon">🧘</div><h4>Эмоциялық тепе-теңдік</h4><p>Баяу тыныс алу, қысқа жазба, сенімді адаммен сөйлесу — сезімді реттеудің қарапайым жолдары.</p></div>
+          </div>
+        </div>
+
+        <div class="motivation-banner">
+          <div class="motivation-quote" id="motivationQuote">«Сіз жалғыз емессіз»</div>
+          <p class="motivation-sub">Әр кішкентай қадам — үлкен махаббаттың көрінісі.</p>
+          <button class="btn btn-soft" id="nextQuoteBtn">Тағы мотивация</button>
+        </div>
+      </div>
+    </section>
+    <!-- 8. LIBRARY -->
+    <section class="page" id="page-library">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">8-бөлім</p>
+          <h2>Пайдалы материалдар кітапханасы</h2>
+          <p class="section-lead">Баспадан шығаруға және күнделікті қолдануға дайын материалдар. «Жүктеу» батырмасы файлды тікелей осы беттен жасайды (жалған сілтеме емес).</p>
+        </div>
+
+        <div class="filter-bar" id="libraryFilter">
+          <button class="filter-chip active" data-libfilter="all">Барлығы</button>
+          <button class="filter-chip" data-libfilter="cards">Карточкалар</button>
+          <button class="filter-chip" data-libfilter="plan">Жоспар/күн тәртібі</button>
+          <button class="filter-chip" data-libfilter="guide">Нұсқаулық</button>
+          <button class="filter-chip" data-libfilter="checklist">Чек-парақ</button>
+        </div>
+
+        <div class="library-grid" id="libraryGrid">
+          <!-- JS renders -->
+        </div>
+
+        <div class="material-preview" id="materialPreview" aria-live="polite">
+          <div class="material-preview-head">
+            <div>
+              <p class="eyebrow">Алдын ала қарау</p>
+              <h3 id="previewTitle">Материалды таңдаңыз</h3>
+            </div>
+            <button class="btn btn-primary btn-small" id="previewDownloadBtn" disabled>Жүктеу (.html)</button>
+          </div>
+          <p class="preview-note">Кеңес: жүктелген файлды браузерде ашып, баспаға (Ctrl+P) шығара аласыз.</p>
+          <div class="preview-paper" id="previewPaper">
+            <div class="preview-empty">Сол жақтан материалды таңдап, «Қарау» батырмасын басыңыз.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DAILY -->
+    <section class="page" id="page-daily">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">9-бөлім</p>
+          <h2>Бүгін жаңа қадам</h2>
+          <p class="section-lead">Кішкентай, бірақ тұрақты қадамдар — ең үлкен нәтиже әкеледі. Бүгінгі 3 тапсырманы орындап, жұлдызша жинаңыз.</p>
+        </div>
+
+        <div class="daily-layout">
+          <div class="daily-tasks-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Бүгінгі 3 тапсырма</h3>
+                <p class="muted" id="todayDateLabel"></p>
+              </div>
+              <div class="star-counter" aria-label="Бүгінгі жұлдызшалар">
+                <span class="star-counter-icon">⭐</span>
+                <span id="todayStars">0</span><span class="star-counter-total">/3</span>
+              </div>
+            </div>
+
+            <div class="daily-task-list" id="dailyTaskList">
+              <!-- JS renders -->
+            </div>
+
+            <div class="daily-celebration" id="dailyCelebration" aria-live="polite"></div>
+
+            <div class="daily-note">
+              <span class="note-icon">💡</span>
+              <p>Егер бала шаршаса — үзіліс жасаңыз. Тапсырма мәжбүрлеу емес, қуанышты ортақ уақыт болуы керек.</p>
+            </div>
+          </div>
+
+          <div class="diary-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Менің баламның жетістіктері</h3>
+                <p class="muted">Кішкентай жеңісті жазып қалдырыңыз. Ол — үлкен мотивация.</p>
+              </div>
+            </div>
+
+            <form class="diary-form" id="diaryForm">
+              <label class="field">
+                <span>Күні</span>
+                <input type="date" id="diaryDate" required>
+              </label>
+              <label class="field">
+                <span>Жетістік атауы</span>
+                <input type="text" id="diaryTitle" placeholder="Мысалы: Ойыншықтарын өзі жинады" required maxlength="80">
+              </label>
+              <label class="field">
+                <span>Даму бағыты</span>
+                <select id="diaryArea">
+                  <option value="Өзін-өзі күту">Өзін-өзі күту</option>
+                  <option value="Сөйлеу">Сөйлеу</option>
+                  <option value="Моторика">Моторика</option>
+                  <option value="Таным">Таным</option>
+                  <option value="Эмоция/қарым-қатынас">Эмоция/қарым-қатынас</option>
+                  <option value="Әлеуметтік дағды">Әлеуметтік дағды</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Қысқаша сипаттама</span>
+                <textarea id="diaryNote" rows="3" placeholder="Бүгін қалай өтті? Не көмектесті?" maxlength="200"></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Жетістікті сақтау</button>
+              <p class="form-hint">Деректер тек осы браузерде сақталады.</p>
+            </form>
+
+            <div class="diary-list-wrap">
+              <div class="diary-list-head">
+                <h4>Сақталған жетістіктер</h4>
+                <button class="btn-link" id="clearDiaryBtn" type="button">Тізімді тазалау</button>
+              </div>
+              <div class="diary-list" id="diaryList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Апталық нәтиже</h3>
+            <p>Соңғы 7 күндегі жиналған жұлдызшалар. Тұрақтылық — ең маңызды көрсеткіш.</p>
+          </div>
+          <div class="week-chart" id="weekChart"></div>
+          <div class="week-summary" id="weekSummary"></div>
+        </div>
+      </div>
+    </section>
+    <!-- 10. AIYALA / FAQ -->
+    <section class="page" id="page-aiyla">
+      <div class="container page-inner">
+        <div class="section-head">
+          <button class="back-link" data-route="home">← Басты бет</button>
+          <p class="eyebrow">10-бөлім</p>
+          <h2>Виртуалды көмекші Аяла және ата-ананың сұрақтары</h2>
+          <p class="section-lead">Аяла — сіздің платформаны пайдалану кезіндегі көмекшіңіз. Төменде жиі қойылатын сұрақтар және жылдам бағыттар бар.</p>
+        </div>
+
+        <div class="aiyla-page-layout">
+          <div class="aiyla-chat-card">
+            <div class="chat-head">
+              <div class="chat-aiyla-mini">
+                <span class="chat-avatar">🌸</span>
+                <div>
+                  <p class="chat-name">Аяла</p>
+                  <p class="chat-status">қолдау көмекшісі</p>
+                </div>
+              </div>
+              <div class="chat-controls">
+                <button class="toggle-btn" id="soundToggle" aria-pressed="false" title="Дыбыстық нұсқаулық">
+                  <span class="toggle-icon" id="soundToggleIcon">🔇</span>
+                  <span id="soundToggleText">Дыбыс өшірулі</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <div class="msg msg-aiyla">
+                <div class="msg-bubble">Сәлеметсіз бе! Мен Аяла боламын. Маған сұрақ таңдаңыз немесе төмендегі батырмаларды басыңыз. Мен сізге қажетті бөлімді табуға көмектесемін. 😊</div>
+              </div>
+            </div>
+
+            <div class="chat-quick" id="chatQuick">
+              <button class="quick-btn" data-ask="refuse">Бала тапсырмадан бас тартса?</button>
+              <button class="quick-btn" data-ask="organize">Үйде сабақты қалай ұйымдастыру?</button>
+              <button class="quick-btn" data-ask="newskill">Жаңа дағды қалай меңгертіледі?</button>
+              <button class="quick-btn" data-ask="independence">Өздігінен әрекет етуін қалай қолдау?</button>
+              <button class="quick-btn" data-ask="communication">Қарым-қатынасты қалай жақсарту?</button>
+              <button class="quick-btn" data-ask="tired">Шаршадым, не істеймін?</button>
+            </div>
+          </div>
+
+          <div class="aiyla-side">
+            <div class="soft-panel">
+              <h3>Аяла не істей алады?</h3>
+              <ul class="check-list">
+                <li><span class="cl-icon">👋</span><div><strong>Қарсы алады</strong><p>Платформамен танысуға көмектеседі.</p></div></li>
+                <li><span class="cl-icon">🧭</span><div><strong>Бағыт көрсетеді</strong><p>Қажетті бөлімге апарады.</p></div></li>
+                <li><span class="cl-icon">📋</span><div><strong>Тапсырма ұсынады</strong><p>Күнделікті қадам таңдауға көмектеседі.</p></div></li>
+                <li><span class="cl-icon">💬</span><div><strong>Сұраққа жауап береді</strong><p>Жиі сұрақтарға түсінікті жауап береді.</p></div></li>
+                <li><span class="cl-icon">💛</span><div><strong>Қолдау көрсетеді</strong><p>Мотивациялық жылы сөз айтады.</p></div></li>
+              </ul>
+            </div>
+
+            <div class="soft-panel aiyla-settings">
+              <h3>Баптаулар</h3>
+              <label class="setting-row">
+                <div>
+                  <span class="setting-name">Дыбыстық нұсқаулық</span>
+                  <span class="setting-desc">Аяланың маңызды хабарламаларын дауыстап оқу</span>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="soundToggle2">
+                  <span class="slider"></span>
+                </span>
+              </label>
+              <label class="setting-row">
+                <div>
+                  <span class="setting-name">Анимацияны азайту</span>
+                  <span class="setting-desc">Қозғалысты азайту (жайлы көру үшін)</span>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="motionToggle">
+                  <span class="slider"></span>
+                </span>
+              </label>
+              <p class="setting-note">Ескерту: дыбыс браузердің сөйлеу мүмкіндігіне байланысты жұмыс істейді.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Жиі қойылатын сұрақтар</h3>
+          </div>
+          <div class="faq-list" id="faqList">
+            <details class="situation-card">
+              <summary>Балам тапсырманы орындаудан бас тартса не істеймін?</summary>
+              <div class="situation-body"><p>Бас тарту — шаршаудың, қиындықтың немесе түсінбеудің белгісі болуы мүмкін. Тапсырманы кішірейтіңіз, 2–3 минутқа қысқартыңыз, таңдау беріңіз («қызыл қарындашты аласың ба, әлде көкті ме?»). Орындалған кішкентай бөлігін бірден мақтаңыз. Мәжбүрлемеңіз, бірақ жеңіл нұсқасын ұсыныңыз.</p></div>
+            </details>
+            <details class="situation-card">
+              <summary>Баламмен үйде сабақты қалай ұйымдастырамын?</summary>
+              <div class="situation-body"><p>Қысқа және тұрақты бастаңыз: күніне 10–15 минут жеткілікті. Бір уақытта бір мақсат қойыңыз. Сабаққа кедергі аз, тыныш орын таңдаңыз. Бала сергек кезде өткізіңіз. Әр сессияны сәтті аяқтаңыз — балада «мен істей алдым» сезімі қалсын.</p></div>
+            </details>
+            <details class="situation-card">
+              <summary>Бала жаңа дағдыларды қалай меңгереді?</summary>
+              <div class="situation-body"><p>Қайталау арқылы. Дағдыны ұсақ қадамдарға бөліңіз, алдымен бірге орындаңыз, сосын көмекті азайтыңыз. Көрнекі нұсқаулық (сурет, карточка) өте пайдалы. Қате — үйрену бөлігі, сабыр сақтаңыз. Бір дағды бекіген соң ғана келесісіне өтіңіз.</p></div>
+            </details>
+            <details class="situation-card">
+              <summary>Баланың өздігінен әрекет етуін қалай қолдаймын?</summary>
+              <div class="situation-body"><p>Кішкентай таңдау беріңіз, уақыт беріңіз, асықтырмаңыз. Баланың орнына бәрін істеп берудің қажеті жоқ — «күтіп көру» де маңызды. Қадамдық нұсқаулық қолданыңыз. Талпынысын мақтаңыз, нәтижесі мінсіз болмаса да.</p></div>
+            </details>
+            <details class="situation-card">
+              <summary>Баламен қарым-қатынасты қалай жақсартамын?</summary>
+              <div class="situation-body"><p>Күніне балаңызға толық назар аударылатын қысқа уақыт бөліңіз. Оның әрекетін бақылап, қызығушылығына қосылыңыз. Эмоциясын атаңыз, сезімін қабылдаңыз. Көп сұрақ емес, көп бақылау және жай пікір көмектеседі («Сен мұнара құрып жатырсың»).</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Aiyala helper -->
+  <div class="aiyla-fab-wrap" id="aiylaFabWrap">
+    <button class="aiyla-fab" id="aiylaFab" aria-label="Аяланы ашу" aria-expanded="false" aria-controls="aiylaFabPanel">
+      <span class="fab-face">🌸</span>
+      <span class="fab-dot"></span>
+    </button>
+    <div class="aiyla-fab-panel" id="aiylaFabPanel" aria-hidden="true">
+      <div class="fab-panel-head">
+        <div class="fab-panel-title"><span>🌸</span> Аяла көмекшісі</div>
+        <button class="fab-close" id="aiylaFabClose" aria-label="Жабу">×</button>
+      </div>
+      <div class="fab-panel-body" id="fabPanelBody">
+        <p class="fab-msg">Сәлем! Қай бөлім керек? Мен бағыттаймын.</p>
+        <div class="fab-actions">
+          <button class="fab-action" data-route="daily">🌟 Бүгінгі тапсырма</button>
+          <button class="fab-action" data-route="home-dev">🏡 Үйде дамыту</button>
+          <button class="fab-action" data-route="speech">💬 Сөйлеу жаттығуы</button>
+          <button class="fab-action" data-route="emotions">💛 Эмоцияны түсіну</button>
+          <button class="fab-action" data-route="aiyla">❓ Сұрақ қою</button>
+        </div>
+        <button class="fab-motivate" id="fabMotivate">Маған қолдау керек 💛</button>
+        <p class="fab-motivate-text" id="fabMotivateText"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">ЖАҢА ҚАДАМ</div>
+        <p class="footer-motto">«Әр балаға мүмкіндік, әр ата-анаға қолдау!»</p>
+        <p class="footer-motto-sub">«Әр кішкентай қадам – үлкен жетістік!»</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-title">Бөлімдер</p>
+        <button class="footer-link" data-route="understand">Баламды түсінемін</button>
+        <button class="footer-link" data-route="daily">Бүгін жаңа қадам</button>
+        <button class="footer-link" data-route="library">Материалдар</button>
+        <button class="footer-link" data-route="aiyla">Аяла көмекшісі</button>
+      </div>
+      <div class="footer-safe">
+        <p class="footer-title">Маңызды ескерту</p>
+        <p class="footer-note">Платформа медициналық диагноз қоймайды және ем тағайындамайды. Жаттығулар баланың жеке мүмкіндіктеріне бейімделуі керек. Баланы мәжбүрлемеңіз, шаршағанда үзіліс жасаңыз. Жеке және медициналық деректер жиналмайды.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 «Жаңа қадам» платформасы</span>
+      <span>Ата-аналарға арналған жылы әрі сенімді көмек</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
