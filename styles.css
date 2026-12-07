@@ -233,6 +233,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .aside-note { margin-top: 16px; padding: 14px 14px; background: var(--yellow-pale); border-radius: 12px; font-size: 0.82rem; color: #6A6152; line-height: 1.7; }
 .aside-note strong { color: #5A5038; }
 
+.understand-wrap { max-width: 980px; }
+.understand-accordion { display: flex; flex-direction: column; gap: 14px; }
+.understand-item { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 4px 14px rgba(90,70,50,0.03); transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+.understand-item:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.understand-item.open { border-color: #A9D8C4; box-shadow: 0 10px 28px rgba(90,70,50,0.07); }
+.understand-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; background: transparent; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.understand-name { font-size: 1rem; font-weight: 800; color: #2F3C3C; line-height: 1.4; }
+.understand-chevron { width: 34px; height: 34px; border-radius: 10px; background: #F8F6F2; border: 1px solid #EFEAE3; color: #7A8A84; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; flex-shrink: 0; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.understand-item.open .understand-chevron { background: #EEF8F4; color: var(--sage-dark); border-color: #D7EAE2; }
+.understand-head:focus-visible { outline: 3px solid rgba(108,171,143,0.35); outline-offset: 2px; }
+.understand-body[hidden] { display: none; }
+.understand-body-inner { padding: 0 22px 24px; animation: understandFade .3s ease; }
+.understand-body-inner .info-lead { margin-bottom: 20px; }
+@keyframes understandFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
 .info-content { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 32px 28px; box-shadow: var(--shadow); min-height: 420px; }
 .info-content h3 { font-family: 'Baloo 2', 'Nunito', sans-serif; font-size: 1.8rem; color: #2F3C3C; margin-bottom: 8px; font-weight: 800; }
 .info-lead { color: var(--ink-soft); margin-bottom: 24px; line-height: 1.8; font-size: 1rem; }

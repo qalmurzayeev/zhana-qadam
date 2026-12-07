@@ -222,26 +222,48 @@
     }
   };
 
+  let activeUnderstand = 'intellect';
   function renderUnderstand(key) {
-    const d = understandData[key];
-    if (!d) return;
-    const blocksHtml = d.blocks.map(b => `
-      <div class="info-block ${b.full ? 'full' : ''}">
-        <h4>${b.full ? '🩺' : '•'} ${escapeHtml(b.h)}</h4>
-        ${b.list ? `<ul>${b.list.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : `<p>${escapeHtml(b.text)}</p>`}
-      </div>
-    `).join('');
-    $('#understandContent').innerHTML = `
-      <h3>${escapeHtml(d.title)}</h3>
-      <p class="info-lead">${escapeHtml(d.lead)}</p>
-      <div class="info-grid">${blocksHtml}</div>
-    `;
-    $$('.aside-btn[data-understand]').forEach(btn => btn.classList.toggle('active', btn.dataset.understand === key));
-  }
+    if (key !== undefined) activeUnderstand = key;
+    const root = $('#understandAccordion');
+    if (!root) return;
 
-  $$('.aside-btn[data-understand]').forEach(btn => {
-    btn.addEventListener('click', () => renderUnderstand(btn.dataset.understand));
-  });
+    root.innerHTML = Object.entries(understandData).map(([id, d]) => {
+      const open = id === activeUnderstand;
+      const blocksHtml = d.blocks.map(b => `
+        <div class="info-block ${b.full ? 'full' : ''}">
+          <h4>${b.full ? '🩺' : '•'} ${escapeHtml(b.h)}</h4>
+          ${b.list ? `<ul>${b.list.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : `<p>${escapeHtml(b.text)}</p>`}
+        </div>
+      `).join('');
+
+      return `
+        <div class="understand-item ${open ? 'open' : ''}" data-understand-item="${id}">
+          <button class="understand-head" data-understand="${id}" aria-expanded="${open ? 'true' : 'false'}">
+            <span class="understand-name">${escapeHtml(d.title)}</span>
+            <span class="understand-chevron" aria-hidden="true">${open ? '−' : '+'}</span>
+          </button>
+          <div class="understand-body" ${open ? '' : 'hidden'}>
+            <div class="understand-body-inner">
+              <p class="info-lead">${escapeHtml(d.lead)}</p>
+              <div class="info-grid">${blocksHtml}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    $$('.understand-head[data-understand]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.understand;
+        activeUnderstand = activeUnderstand === id ? null : id;
+        renderUnderstand();
+        if (activeUnderstand) {
+          const el = root.querySelector(`[data-understand-item="${activeUnderstand}"]`);
+          if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+    });
+  }
   // ---------- Section 3: Home exercises ----------
   const exercises = [
     { id:'ex1', cat:'fine', catLabel:'Ұсақ моторика', level:'Жеңіл', levelClass:'easy', icon:'🫘', title:'Моншақ тізу', goal:'Саусақ қимылын және көз-қол үйлесімін дамыту.', tools:'Жіп/бау, ірі моншақтар немесе макарон.', steps:['Моншақты үстелге қойыңыз.','Жіпті балаға ұстатыңыз.','Бірінші моншақты бірге өткізіңіз.','Қалғанын бала өзі тізсін, қажет болса көмектесіңіз.'] },
